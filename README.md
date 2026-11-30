@@ -41,6 +41,10 @@ Start a new agent session after linking. To uninstall, remove the symlinks that 
 
 [docs/writing-a-brief.md](docs/writing-a-brief.md) shows how to start a task, and [docs/workflow.md](docs/workflow.md) shows how the skills fit together.
 
+## Check
+
+Run `python3 check.py` before committing. It validates every skill and checks that the README and `AGENTS.md` list each one. CI runs it on every push.
+
 ## License
 
 [MIT](LICENSE)
