@@ -24,7 +24,7 @@ This covers replies, summaries, commit messages and pull request text. It doesn'
    (40 more lines of sections, lists and caveats)
    → the user has to read everything to find out what to do
 
-✓ Added the `scoping-work` skill and pushed it to main.
+✓ Added the `pairing` skill and pushed it to main.
    To use it, run `git pull` in ~/.config and start a new session.
    Before big tasks, it writes a short brief (goal, limits, when it's done)
    and asks you before changing direction.

@@ -9,14 +9,14 @@ Load every skill that matches. Most code changes use several.
 | When | Skill |
 | --- | --- |
 | Every reply, commit message and pull request text | `unslop` |
-| A feature, design problem or production issue bigger than one obvious change | `scoping-work`, before anything else. Draft the brief, let me pick the approach, and stop to ask when a finding changes the plan. |
+| A feature, design problem or production issue bigger than one obvious change, a vague request, a failed fix, or "it doesn't work" | `pairing`, before anything else. Tighten my problem statement, give me options to pick from, measure before deciding, and ask what I'd check next when something fails. |
 | A change that adds a module, API, class or data model | `architecture` |
 | Every line of code you write, edit or review | `writing-code` |
 | `.ts` and `.tsx` files | `typescript`, on top of `writing-code` |
 | Writing or changing tests, and before saying something works | `testing` |
 | Something broken, failing, flaky or slow | `diagnosing-bugs` |
 | Docs, READMEs, commit messages and pull request descriptions | `technical-writing` |
-| "How does X work" or "why is it like this" | `explaining-code` |
+| "How does X work" or "why is it like this" | `explain` |
 | Pages, components, UI and animation | `design` |
 | Making or changing a skill, or "reflect" | `writing-skills` |
 

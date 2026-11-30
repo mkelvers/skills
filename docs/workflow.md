@@ -2,14 +2,14 @@
 
 A bigger task passes through several skills in order. Small changes skip straight to writing the code.
 
-1. **Scope it.** `scoping-work` turns the request into a brief: goal, what happens now, constraints, when it's done, what's out of scope. You pick the approach.
+1. **Pair on it.** `pairing` tightens your problem statement, lays out options for you to pick, and measures before deciding. When something fails, it asks what you'd check next.
 2. **Shape it.** `architecture` settles the data types, who owns state and where code lives, when the change adds a module, API, class or data model.
 3. **Write it.** `writing-code` applies to every line. `typescript` adds its rules in `.ts` and `.tsx` files. `design` covers UI.
 4. **Prove it.** `testing` checks that tests cover behaviour and that the feature works when you run it.
 5. **Fix what breaks.** `diagnosing-bugs` builds a failing check before guessing at causes.
 6. **Ship it.** `technical-writing` covers the commit message, the pull request and any docs.
 
-`unslop` applies to every reply along the way. `explaining-code` is for when you want to understand code instead of change it. Type `/simpler` when a reply is hard to follow.
+`unslop` applies to every reply along the way. `explain` is for when you want to understand code instead of change it. Type `/simpler` when a reply is hard to follow.
 
 ## Where each rule lives
 

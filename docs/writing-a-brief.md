@@ -15,7 +15,7 @@ Not doing:   related work that waits for later
 Options:     ideas you already have, if any
 ```
 
-If you skip some, the `scoping-work` skill drafts them and asks you. Writing them yourself is faster, and it makes you think the problem through first.
+If you skip some, the `pairing` skill drafts them and asks you. Writing them yourself is faster, and it makes you think the problem through first.
 
 ## A feature
 
