@@ -1,54 +1,52 @@
 ---
 name: testing
-description: Writes and reviews tests that check behaviour rather than internals, and proves work on the real thing before calling it done; use when writing, changing or reviewing tests, or when deciding whether a change needs a test.
+description: Tests that check behaviour, not internals, and proof that a change works on the real thing. Use when writing, changing or reviewing tests, or before saying something works.
 ---
 
 # Testing
 
-Write tests that fail when the behaviour breaks and keep passing when only the internals change, and prove every change on the real thing before saying it works.
+A test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, internal call order and intermediate data are implementation.
 
-Use the project's test runner, file layout and helpers. For a regression test after a bug, the diagnosing-bugs skill decides where the test goes; this skill decides what it asserts.
+Use the project's test runner, layout and helpers. For a regression test after a bug, **diagnosing-bugs** decides where the test goes. This skill decides what it asserts.
 
-## What a test checks
+## The two-edit check
 
-A test is a claim about what users of the code can see: return values, thrown errors, state they can read back, and what reaches outside systems (a request sent, a row written). Private helpers, the order of internal calls and intermediate data are internals.
+Judge each test against two imagined edits:
 
-Judge every test against two imagined edits:
-
-1. **Break the behaviour.** Return a wrong value, skip an effect, do it twice. If the test still passes, it proves nothing. The usual causes are a loose assertion, an expected value computed by the code under test, or an assertion on data the test built itself.
-2. **Change the internals** and keep every visible result the same. If the test fails, it is pinned to the implementation and will break on every refactor.
+- **Break the behaviour** (a wrong value, a skipped or doubled effect). If the test still passes, it proves nothing. The usual causes are a loose assertion, an expected value computed by the code under test, and an assertion on data the test built itself.
+- **Change the internals** and keep every observable result. If the test fails, it is pinned to the implementation.
 
 Keep a test that catches the first edit and survives the second. Rewrite or delete the rest.
 
+## Rules
+
+| Rule | Summary |
+|------|---------|
+| Expected values from the requirement | Write `1210` because 1000 plus 21% VAT is 1210, not because the function returned it. |
+| Drive the public interface | Call the code the way callers do, with a concrete input. |
+| Real over mocked | Run the real database, file system and framework test tools. Mock only what can't run locally. |
+| Pair "never" with "does" | Next to a test that something doesn't happen, add one where the same setup makes it happen. |
+| Assert the error type | Check the type or code callers branch on, not the message. |
+| Failing test first, when cheap | For a bug with an obvious test spot, watch the test fail for the right reason, then fix. Skip it when the test needs large new setup or production-only state. No test beats a bad test. |
+| Don't weaken assertions | When a test fails after your change, decide whether the code or the requirement is wrong before you touch the assertion. |
+
 ```ts
-// ❌ Pinned to internals: passes even if the total is wrong, fails if the helper is renamed.
+// Don't. Pinned to internals. Passes with a wrong total, fails on a rename.
 expect(calculateTax).toHaveBeenCalledWith(cart);
 
-// ✅ Checks what the caller sees, with the expected value taken from the requirement.
+// Do. Checks what the caller sees.
 expect(checkout(cart).total).toBe(1210);
 ```
 
-## Rules
-
-**Derive the expected value from the requirement, not from the code.** Write `1210` because 1000 plus 21% VAT is 1210, not because that's what the function returned when you ran it.
-
-**Run the real thing before mocking it.** Use the real database in a container, the real file system in a temp folder, the framework's own test tools. Mock only what you can't run locally, like a paid third-party API. A test of mocks mostly tests the mocks.
-
-**Pair "never" with "does".** For every test that checks something doesn't happen, add one where the same setup makes it happen. Otherwise a test that can never fail looks like a passing one.
-
-**Assert the error callers branch on.** Check the error type or code, not the message text, which changes freely.
-
-**Write the failing test first when it's cheap.** For a bug or a small feature with an obvious test spot, write the test, watch it fail for the right reason, then fix. When a test would need a large new setup, slow end-to-end runs or production-only state, skip it and use the closest check you can run, such as a script or a curl call. No test is better than a bad test.
-
-**Don't weaken a test to make it pass.** If a test fails after your change, either the code is wrong or the requirement changed. Say which before you edit the assertion.
-
 ## Prove it works
 
-Passing tests aren't the end. Before saying something works, check the real result: run the feature, open the page, call the endpoint, read the value from the database. "It compiles" and "the tests pass" are not proof the feature works. When a check fails, suspect how you checked before you suspect the system.
+Check the real result before saying it works: run the feature, open the page, call the endpoint, read the value back. "It compiles" and "tests pass" are proxies. When a check fails, suspect how you checked before you suspect the system. Script the check when you can, so it reruns.
 
 ## Before you finish
 
-- Every new test fails when the behaviour it covers breaks. You saw it fail at least once.
+- Every new test failed at least once when its behaviour was broken.
 - No new test asserts on private helpers or internal call order.
 - Mocks cover only what can't run locally.
-- You ran the feature itself, and your report says what you ran and what you saw.
+- Your report says what you ran and what you saw.
+
+Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT. See [LICENSE-pstack.txt](LICENSE-pstack.txt).
