@@ -1,62 +1,54 @@
-# Writing a brief for an agent
+# Starting a task with an agent
 
-A clear first message saves most of a session. The agent can only aim at what you tell it, and when the goal is vague it picks its own priorities.
+You don't need to know the cause of a problem to start. You need to say what you noticed, what you want instead, and what can't change. The `pairing` skill finds the rest with you.
 
-## The six lines
-
-Start any task bigger than one obvious change with these:
+## The three things you always know
 
 ```text
-Goal:        the outcome you want, not how to get there
-Now:         what happens today, with a number if you have one
-Constraints: what must not change
-Done when:   how you'll check that it works
-Not doing:   related work that waits for later
-Options:     ideas you already have, if any
+Noticed:   what you saw, in your own words
+Want:      what should happen instead
+Can't:     what must not change (hardware, money, services)
 ```
 
-If you skip some, the `pairing` skill drafts them and asks you. Writing them yourself is faster, and it makes you think the problem through first.
+That's enough. Leave out guesses about the cause. "Maybe it's Swarm, or the GPU, or something else" sends the agent down your guesses instead of measuring.
+
+```text
+Noticed:   the homelab laptop's battery dies whenever upscaling runs
+Want:      upscaling shouldn't drain the battery
+Can't:     no new hardware
+```
+
+## What you add as you learn
+
+Once you know more, from the agent's findings or from before, add these:
+
+```text
+Done when:  how you'll check it works ("an image finishes in minutes")
+Not doing:  related work that waits ("other GPU jobs")
+Options:    approaches you already want considered
+```
 
 ## A feature
 
 ```text
-Goal:        users can pick video quality, and the best one plays by default
-Now:         the player picks quality on its own, there's no menu
-Constraints: no new backend services, use what the player already reports
-Done when:   first load picks the highest quality; a picked quality survives a reload;
-             the menu matches the settings panel style
-Not doing:   thumbnail sharpness on the seek bar
+Noticed:    there's no way to pick video quality in the player
+Want:       a quality menu in settings; the best quality plays by default
+Can't:      no new backend services
+Done when:  first load picks the highest quality; a picked quality survives a reload
+Not doing:  thumbnail sharpness on the seek bar
 ```
 
-## A design problem
+## A bug after a deploy
 
 ```text
-Goal:        upscale images often without maxing out the CPU
-Now:         about 1 hour per 1080p image on 2 cores; the GPU hangs under the current driver
-Constraints: no new hardware, config changes only, must be reversible
-Done when:   an image finishes in minutes, CPU stays low, quality is at least as good
-Not doing:   other GPU jobs like transcription
-Options:     run the job outside the orchestrator to reach the GPU, or a faster CPU path
-Measure on the real machine before changing anything in production.
-```
-
-## A production bug
-
-```text
-Seen:        settings pages load, but the controls are empty
-Since:       the subtitle-settings deploy
-Suspect:     migrations, or the web and API running different versions
-Check, in order:
-  1. are the API and web on the same build?
-  2. did the latest API start, or did it roll back?
-  3. any migration errors in the API logs?
-  4. does the API answer the settings endpoints the web calls?
-Report what you find before proposing a fix.
+Noticed:  settings pages load, but the controls are empty
+Since:    the subtitle-settings deploy
+Want:     settings work again, and a bad deploy can't do this silently
 ```
 
 ## During the session
 
 - When the agent proposes a plan, say it back in your own words before you approve it. If you can't, ask what you're missing.
-- When a finding changes the picture, decide on purpose: keep the goal, shrink it, or switch. Don't let the session drift.
-- When something fails, say what you would check next before the agent runs more experiments. You'll be wrong sometimes, and that's how you learn the system.
-- At the end, write down the failure or decision in one sentence. That sentence is what you'll need next time, and in an interview.
+- When a finding changes the picture, decide on purpose: keep the goal, shrink it or switch.
+- When something fails, pick the next check from the agent's options, or say what you'd try. You'll be wrong sometimes, and that's how you learn the system.
+- At the end, read the "Learned" lines. They're what you'll need next time, and in an interview.

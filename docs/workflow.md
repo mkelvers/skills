@@ -2,7 +2,7 @@
 
 A bigger task passes through several skills in order. Small changes skip straight to writing the code.
 
-1. **Pair on it.** `pairing` tightens your problem statement, lays out options for you to pick, and measures before deciding. When something fails, it asks what you'd check next.
+1. **Pair on it.** `pairing` starts from what you noticed, finds the cause with you, and lets you pick the approach. When something fails, it offers you the next checks.
 2. **Shape it.** `architecture` settles the data types, who owns state and where code lives, when the change adds a module, API, class or data model.
 3. **Write it.** `writing-code` applies to every line. `typescript` adds its rules in `.ts` and `.tsx` files. `design` covers UI.
 4. **Prove it.** `testing` checks that tests cover behaviour and that the feature works when you run it.

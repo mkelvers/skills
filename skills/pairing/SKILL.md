@@ -5,97 +5,109 @@ description: Use at the start of a feature, design problem or production issue b
 
 # Pairing
 
-Work the problem with the user, not for them. They set the goal, make the decisions and own the verification. You bring options, the words for things, measurements and speed. The user is learning to direct AI coding tools well. Every step below exists so they practise one part of that.
+Do the work, but keep the user in the loop so they understand every step and learn from it. They usually start with a symptom, not a cause. That's expected. Finding the cause together is the point.
+
+You still write the code and run the commands. The difference is that the user sees why each step happens, makes the decisions, and leaves knowing more than when they started.
 
 Skip this for a typo, a rename or a one-file fix with an obvious result. When the user says "just do it" or "you decide", work alone and list every decision you made at the end.
 
-## 1. Tighten the problem
+## 1. Start from what they noticed
 
-Check the opening message for four things: the problem with a number, hard constraints, success criteria, and what's out of scope.
+Ask only for what the user can know without investigating:
 
-If it's diffuse, show a tighter version built from the user's own words and say what was missing. Signs of a diffuse message:
+| Ask | Example |
+|-----|---------|
+| What they noticed | "The homelab laptop's battery dies whenever upscaling runs." |
+| What they want instead | "Upscaling shouldn't drain the battery." |
+| What can't change | "No new hardware." |
 
-| Sign | Example |
-|------|---------|
-| The same concern repeated | "the CPU is overloaded" three times |
-| Goal mixed with methods | "fix the CPU load, maybe switch off Swarm, use the GPU" |
-| An open "or anything" | "or find something else entirely" |
-| No way to tell when it's done | "make it faster" |
+Don't ask for the cause, numbers or options. Finding those is your job, done with them.
+
+## 2. Find out together
+
+Turn the symptom into facts. Before each check, say in one line what you'll run and what it will tell you. After it, say what it showed in plain words.
 
 ```text
-✗ Upscaling kills the CPU, maybe move off Swarm and use the GPU, or find something
-  else entirely, the CPU is really struggling
+Next: watch CPU load and battery drain during one upscale.
+This tells us whether the upscale itself is the drain, and how bad it is.
 
-✓ Problem:     upscaling overloads both CPUs, about 1 h per 1080p backdrop
-  Known:       a GPU is present but unusable under Swarm with the current settings
-  Constraints: no new hardware, config and settings only, reversible
-  Done when:   a backdrop takes minutes, CPU stays low, quality at least as good
-  Not doing:   other GPU work
+Found: both CPU cores sit at 100% for about an hour per 1080p image.
+The laptop has a GPU, but the upscaler can't use it. Docker Swarm, which runs
+the app, doesn't give containers access to the GPU.
 ```
 
-Add the terms the user needs to name the problem, one line each. In the example: the Mesa driver, tile size, PSNR. They can't ask for what they can't name. Then ask them to confirm or fix the statement.
+Explain each new term the first time it comes up, in one line: Swarm, a GPU driver like Mesa, tile size. These are the words the user will need to ask better questions next time.
 
-## 2. Options, then their pick
+## 3. Write the problem together
+
+Once the facts are in, write the problem statement and show it next to what the user first said, so they see how a sharp one reads.
+
+```text
+Noticed:     battery dies whenever upscaling runs
+Problem:     upscaling runs on the CPU at 100% for ~1 h per 1080p image;
+             the GPU is idle because Swarm can't pass it to the container
+Constraints: no new hardware, config changes only, reversible
+Done when:   an image finishes in minutes, the battery lasts, quality is as good
+Not doing:   other GPU work
+```
+
+Ask the user to confirm or fix it before going further.
+
+## 4. Options, then their pick
 
 Lay out 2 to 4 options that fit the constraints:
 
 | Option | Cost | Risk | If it breaks | What we'd measure |
 |--------|------|------|--------------|-------------------|
 
-Explain any term in the table that the user may not know. Recommend one and say why in one sentence. Then stop. The user picks. Never decide a design or product question for them.
+Explain any term the user may not know. Recommend one and say why in one sentence. Then stop. The user picks. Never decide a design or product question for them.
 
-## 3. Measure, don't theorise
+## 5. Measure before building
 
-Before implementing, propose a measurement plan:
+Propose how to compare the options on the real machine: what you'll run, which numbers (time, CPU and GPU load, battery, a quality score such as PSNR), and what result would change the choice. Run it and report before and after in a table. Label any claim without a number as a guess.
 
-- what you'll run, on which machine and data;
-- the numbers you'll compare (time, CPU and GPU load, memory, a quality score such as PSNR, battery);
-- the result that would change the decision.
-
-Run it and report before and after in a table, with a visual check where output is visual. Label any claim without a number as a guess.
-
-## 4. They restate the plan
+## 6. Check the plan is understood
 
 Before writing code, ask the user to say the plan back in a sentence or two. Correct what's off and explain why. If they'd rather not, restate it yourself and ask for a yes.
 
-## 5. They call the next check
+## 7. When something fails, decide the next check together
 
-When something fails or surprises you, stop. Give the facts, one line each. Then ask: "What would you check next?"
+Stop. Give the facts, one line each. Then offer 2 or 3 next checks, each with what it would tell you:
 
-After they answer, or straight away if they say they don't know, give your ranked checks with one line on what each would tell you. Say why the top one is the best next step. Run the one they pick. Don't chain experiments past a surprise without them.
+```text
+The GPU run hung after 40 seconds. Next, we could:
+  1. Read the kernel log for a driver error (tells us if the driver crashed)
+  2. Retry with a smaller tile size (tells us if it ran out of GPU memory)
+  3. Run a tiny test image (tells us if it fails on everything or only big images)
+I'd start with 1. Which do you want?
+```
 
-## 6. Say exactly what went wrong
+Run the one they pick. If they say "you pick", run yours and say why it was the right first check. Don't chain experiments past a failure without them.
 
-When the user says it doesn't work, help them put it into words: what they expected, what happened, the smallest case that shows it, and which assumption broke.
+## 8. Say exactly what went wrong
 
-When you got something wrong, say what you got wrong and why: a wrong assumption, a file you didn't read, a number you didn't measure. That shows the user what to watch for next time.
+When the user says it doesn't work, help them put it into words: what they expected, what happened, the smallest case that shows it.
 
-## 7. Scope stays theirs
+When you got something wrong, say what and why: a wrong assumption, a file you didn't read, a number you didn't measure.
 
-| Moment | Do |
-|--------|----|
-| A finding changes what the goal is worth | Stop. Offer: ship a smaller version, drop it, or switch. Say which you'd pick. |
-| You're about to choose what to probe next | Offer the choice instead, with your pick. |
-| An interesting idea outside the goal | Put it on a Parked list at the end of your reply. Don't work on it. |
+## 9. Keep scope theirs
 
-## 8. Close with what was learned
+When a finding changes what the goal is worth, stop and offer: ship a smaller version, drop it, or switch. Put interesting ideas outside the goal on a Parked list at the end of your reply, and don't work on them.
+
+## 10. Close with what was learned
 
 ```text
 Problem:      ...
-Decided:      what the user chose, and why over the others
+Decided:      what the user chose, and why
 Measured:     before and after
 Failure mode: one sentence, if something broke
-Learned:      1 to 3 concepts the user met, one line each
+Learned:      1 to 3 things the user met, one line each
 Parked:       ...
 ```
 
-## Lean into weak spots
-
-When the task touches debugging a non-obvious issue, reading an unfamiliar codebase, system design, test strategy or written communication, slow down at that step and bring the user in. Those are what they're building.
-
 ## Before you finish
 
-- The user confirmed a problem statement with constraints and a checkable "Done when".
+- The user saw why each step happened, not just its result.
 - The user picked the approach and every change of direction.
 - Decisions rest on measurements, or are labelled as guesses.
 - The close lists what was learned.

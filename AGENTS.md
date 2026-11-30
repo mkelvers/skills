@@ -9,7 +9,7 @@ Load every skill that matches. Most code changes use several.
 | When | Skill |
 | --- | --- |
 | Every reply, commit message and pull request text | `unslop` |
-| A feature, design problem or production issue bigger than one obvious change, a vague request, a failed fix, or "it doesn't work" | `pairing`, before anything else. Tighten my problem statement, give me options to pick from, measure before deciding, and ask what I'd check next when something fails. |
+| A feature, design problem or production issue bigger than one obvious change, a vague request, a failed fix, or "it doesn't work" | `pairing`, before anything else. Start from what I noticed, find the cause with me, explain each step, let me pick the approach, and offer me the next checks when something fails. |
 | A change that adds a module, API, class or data model | `architecture` |
 | Every line of code you write, edit or review | `writing-code` |
 | `.ts` and `.tsx` files | `typescript`, on top of `writing-code` |
