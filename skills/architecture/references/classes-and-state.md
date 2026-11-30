@@ -23,7 +23,7 @@ Keep it a **function** when:
 The signal is the same value being passed around, not the number of functions.
 
 ```ts
-// ❌ Three loose functions threading the same string; nothing names what it is.
+// ✗ Three loose functions threading the same string; nothing names what it is.
 function words(name: string) {
   return name.split(/(?=[A-Z])/u).map((word) => word.toLowerCase());
 }
@@ -38,7 +38,7 @@ function startsWith(name: string, prefix: string) {
 ```
 
 ```ts
-// ✅ One concept, one place: everything you can ask of an identifier.
+// ✓ One concept, one place: everything you can ask of an identifier.
 class Identifier {
   readonly #text: string;
 
@@ -61,7 +61,7 @@ class Identifier {
 ```
 
 ```ts
-// ✅ Equally right: one stateless operation stays a function.
+// ✓ Equally right: one stateless operation stays a function.
 export function cents(amount: number): string {
   return `${(amount / 100).toFixed(2)} €`;
 }
@@ -94,7 +94,7 @@ Two failure modes sit on either side. **Function sprawl** is dozens of small mod
 Give mutable state an owner: an instance, a closure, or a store the framework provides. A module-level variable that several functions reassign makes independent users of the module affect each other, and tests share it.
 
 ```ts
-// ❌ Every importer shares this one session.
+// ✗ Every importer shares this one session.
 let current: Session | undefined;
 
 export function signIn(session: Session) {
@@ -103,7 +103,7 @@ export function signIn(session: Session) {
 ```
 
 ```ts
-// ✅ Each owner has its own.
+// ✓ Each owner has its own.
 export class Sessions {
   #current: Session | undefined;
 

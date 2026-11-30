@@ -7,22 +7,22 @@ Use the project's error model, whether that is exceptions, result types or error
 A handler that does nothing, only logs, or returns a placeholder is not handling anything. The caller believes the operation worked.
 
 ```ts
-// ❌ The write failed; the caller thinks it succeeded.
+// ✗ The write failed; the caller thinks it succeeded.
 try {
   await orders.save(order);
 } catch (error) {
   console.error(error);
 }
 
-// ❌ Every failure, including bugs, becomes "no thumbnail".
+// ✗ Every failure, including bugs, becomes "no thumbnail".
 const thumbnail = await resize(image).catch(() => undefined);
 ```
 
 ```ts
-// ✅ Let it propagate to code that can report it.
+// ✓ Let it propagate to code that can report it.
 await orders.save(order);
 
-// ✅ Catch the failure you expect, handle it on purpose, and let the rest through.
+// ✓ Catch the failure you expect, handle it on purpose, and let the rest through.
 try {
   return await resize(image);
 } catch (error) {
@@ -41,13 +41,13 @@ Catch where the code can do something useful: recover, translate the error for i
 A required value that is missing is a bug somewhere upstream. Covering it with placeholder text or a made-up number hides the bug and shows the user something false.
 
 ```ts
-// ❌ "Unknown" and 0 look like real data.
+// ✗ "Unknown" and 0 look like real data.
 const title = book.title ?? "Unknown";
 const year = book.year || 0;
 ```
 
 ```ts
-// ✅ Fail where the gap is found, with enough detail to trace it.
+// ✓ Fail where the gap is found, with enough detail to trace it.
 if (!book.title) {
   throw new Error(`Book ${book.id} has no title`);
 }

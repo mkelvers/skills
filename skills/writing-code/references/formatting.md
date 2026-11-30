@@ -9,22 +9,22 @@ Give every property of an object literal, object type or interface its own line,
 The reader finds a field by scanning one column. On a packed line they have to read across, and a one-field change rewrites the whole line in the diff.
 
 ```ts
-// ❌ Three fields on one line; adding a fourth rewrites it.
+// ✗ Three fields on one line; adding a fourth rewrites it.
 const options = { retries: 2, timeoutMs: 500, signal };
 
-// ❌ The variants run together, so their difference is hard to see.
+// ✗ The variants run together, so their difference is hard to see.
 type Result = { ok: true; value: number } | { ok: false; error: Error };
 ```
 
 ```ts
-// ✅ One field per line.
+// ✓ One field per line.
 const options = {
   retries: 2,
   timeoutMs: 500,
   signal,
 };
 
-// ✅ Each variant is a block; comparing them is comparing two short columns.
+// ✓ Each variant is a block; comparing them is comparing two short columns.
 type Result =
   | {
       ok: true;
@@ -45,7 +45,7 @@ A function body is a short sequence of steps: declarations, each guard, the work
 The blank line is the paragraph break. Without it the reader has to read every line to find where a step ends.
 
 ```ts
-// ❌ Lookup, guard, work and result in one block.
+// ✗ Lookup, guard, work and result in one block.
 async function publish(id: string) {
   const draft = await drafts.get(id);
   if (!draft) {
@@ -58,7 +58,7 @@ async function publish(id: string) {
 ```
 
 ```ts
-// ✅ Four steps, four paragraphs.
+// ✓ Four steps, four paragraphs.
 async function publish(id: string) {
   const draft = await drafts.get(id);
 
@@ -78,7 +78,7 @@ async function publish(id: string) {
 Handle the exceptional case first and return, so the main path runs at the left margin. Aim for at most two levels of nesting in a function. A third level usually means a guard is missing or the inner block is a separate idea.
 
 ```ts
-// ❌ Three conditions, three levels; the work is buried at the bottom right.
+// ✗ Three conditions, three levels; the work is buried at the bottom right.
 for (const order of orders) {
   if (order.paid) {
     if (order.address) {
@@ -91,7 +91,7 @@ for (const order of orders) {
 ```
 
 ```ts
-// ✅ Skip what doesn't qualify, then do the work at the top level.
+// ✓ Skip what doesn't qualify, then do the work at the top level.
 for (const order of orders) {
   const ready = order.paid && order.address;
 
@@ -112,18 +112,18 @@ Use `if`/`else` or an early return for anything that does work, and for choices 
 A ternary puts two ideas on one line. That works for `"on" : "off"`. It stops working once either side is a call, a nested ternary or a side effect.
 
 ```ts
-// ❌ Nested, with calls on both sides.
+// ✗ Nested, with calls on both sides.
 const client = override ? override.connect() : cached ? cached : pool.acquire();
 
-// ❌ A ternary used as a statement.
+// ✗ A ternary used as a statement.
 playing ? player.pause() : player.play();
 ```
 
 ```ts
-// ✅ Two plain values.
+// ✓ Two plain values.
 const label = active ? "Active" : "Inactive";
 
-// ✅ Work goes in branches.
+// ✓ Work goes in branches.
 if (playing) {
   player.pause();
 } else {
@@ -140,14 +140,14 @@ Handle every case of a closed union or enum explicitly, with a `switch` or a cha
 When an `if` or `while` joins more than two operands with `&&` or `||`, give the condition a name. The name says what the checks mean together, which is what the reader actually wants to know. (`??` picks a value and doesn't count.)
 
 ```ts
-// ❌ The reader has to work out what four checks add up to.
+// ✗ The reader has to work out what four checks add up to.
 if (user && user.verified && !user.banned && plan !== "free") {
   unlock();
 }
 ```
 
 ```ts
-// ✅ The name states the decision.
+// ✓ The name states the decision.
 const entitled = user?.verified && !user.banned && plan !== "free";
 
 if (entitled) {
@@ -160,7 +160,7 @@ if (entitled) {
 Introduce a variable when its name explains a domain concept, makes a non-obvious value clear, or ties together uses that must agree. Repetition alone is a reason to look closer, not a reason to extract.
 
 ```ts
-// ❌ The same calculated time decides whether to retry and when; nothing says so.
+// ✗ The same calculated time decides whether to retry and when; nothing says so.
 if (now + delayMs >= expiresAt) {
   return;
 }
@@ -169,7 +169,7 @@ await schedule(now + delayMs);
 ```
 
 ```ts
-// ✅ `retryAt` also tells the reader the scheduler takes an absolute time, not a delay.
+// ✓ `retryAt` also tells the reader the scheduler takes an absolute time, not a delay.
 const retryAt = now + delayMs;
 
 if (retryAt >= expiresAt) {
@@ -186,12 +186,12 @@ Leave `return price + tax;` or `if (now >= expiresAt)` as they are; the expressi
 Don't nest calls so deeply that the reader evaluates inside out. Name the middle step when it means something on its own.
 
 ```ts
-// ❌ Read from the inside out.
+// ✗ Read from the inside out.
 return sortByDate(dedupe(rows.map(toOrder))).slice(0, limit);
 ```
 
 ```ts
-// ✅ What the orders are, then what is returned.
+// ✓ What the orders are, then what is returned.
 const orders = dedupe(rows.map(toOrder));
 
 return sortByDate(orders).slice(0, limit);

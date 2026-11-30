@@ -22,7 +22,7 @@ With Tailwind and similar, the classes on an element are its style sheet. Keep t
 - Merge conditional classes and a caller's `class` with the project's class helper.
 
 ```svelte
-<!-- ❌ The base style lives in a constant, and the variants in a chain of conditions. -->
+<!-- ✗ The base style lives in a constant, and the variants in a chain of conditions. -->
 <script>
   const base = "inline-flex items-center px-3";
 </script>
@@ -31,7 +31,7 @@ With Tailwind and similar, the classes on an element are its style sheet. Keep t
 ```
 
 ```svelte
-<!-- ✅ One declaration lists every variant; the element asks for one. -->
+<!-- ✓ One declaration lists every variant; the element asks for one. -->
 <script module>
   export const button = cva("inline-flex items-center px-3", {
     variants: {

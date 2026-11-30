@@ -21,7 +21,7 @@ Aim for one or two words. More than three is rare, and usually means the name is
 Leave out what the folder, file or owner already says. Inside `billing/` it is `charge()`, not `chargeBilling()`; on a `Connection` it is `close()`, not `closeConnection()`. When dropping the context makes a bare call unclear, put the context in an owner rather than back in the name.
 
 ```ts
-// ❌ Every name repeats "cache", because nothing else says it.
+// ✗ Every name repeats "cache", because nothing else says it.
 import { closeCache, flushCache } from "./cache";
 
 await flushCache();
@@ -29,7 +29,7 @@ await closeCache();
 ```
 
 ```ts
-// ✅ The owner says it once, and each method says only what it does.
+// ✓ The owner says it once, and each method says only what it does.
 import { cache } from "./cache";
 
 await cache.flush();

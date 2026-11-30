@@ -19,12 +19,12 @@ This covers replies, summaries, commit messages and pull request text. It doesn'
 6. Have a view. Recommend one option and give the reason in one sentence, instead of weighing every option evenly.
 
 ```text
-❌ I made one new skill and added a section to an existing one. Nothing is
+✗ I made one new skill and added a section to an existing one. Nothing is
    committed yet. Grok's three reviews found the same problem every time...
    (40 more lines of sections, lists and caveats)
    → the user has to read everything to find out what to do
 
-✅ Added the `scoping-work` skill and pushed it to main.
+✓ Added the `scoping-work` skill and pushed it to main.
    To use it, run `git pull` in ~/.config and start a new session.
    Before big tasks, it writes a short brief (goal, limits, when it's done)
    and asks you before changing direction.
