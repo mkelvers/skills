@@ -1,6 +1,6 @@
 # TypeScript
 
-What is particular to TypeScript. Layout, naming, helpers, classes and the general error rules are in the other references and apply here unchanged. The project's own choices come first: its validator, its error model, its rules on assertions.
+What is particular to TypeScript. Layout, naming, helpers and the general error rules live in the writing-code skill, and classes and state in the architecture skill. They apply here unchanged. The project's own choices come first: its validator, its error model, its rules on assertions.
 
 Contents: [Boundaries](#check-data-at-the-boundary) · [Assertions](#let-the-compiler-see-the-evidence) · [Unions](#make-invalid-states-unrepresentable) · [Generics](#generics) · [Absence](#absence) · [Errors](#errors) · [TSDoc](#tsdoc) · [Reviewing](#reviewing-typescript)
 
@@ -111,7 +111,7 @@ Use `null` or `undefined` when absence is a real state in the domain, and model 
 
 ## Errors
 
-The general rules are in [errors.md](errors.md). In TypeScript:
+The general rules are in the writing-code skill's errors reference. In TypeScript:
 
 - **Throw error classes callers can recognise,** not a generic `Error` with a code hidden in the message. Set `name` to the class name.
 - **Keep the cause** when translating a lower-level error: `new PaymentFailedError(order.id, { cause: error })`.

@@ -28,7 +28,7 @@ description: Reviews database migrations for safety; use when a change adds or e
 ---
 ```
 
-**`name`:** lowercase letters, digits and single hyphens, at most 64 characters, and identical to the folder name. Prefer an action (`reviewing-migrations`, `writing-commits`) or a plain noun (`code-style`). Avoid vague words (`helper`, `utils`, `tools`) and the reserved words `anthropic` and `claude`.
+**`name`:** lowercase letters, digits and single hyphens, at most 64 characters, and identical to the folder name. Prefer an action (`reviewing-migrations`, `writing-commits`) or a plain noun (`architecture`). Avoid vague words (`helper`, `utils`, `tools`) and the reserved words `anthropic` and `claude`.
 
 **`description`:** one sentence that says what the skill does and when to use it, in the third person. It is the only part of the skill an agent sees before deciding whether to load it, so put the trigger words a user would actually say up front. When many skills are installed, agents shorten long descriptions, so a short one survives intact. Keep it well under the 1,024-character limit, and leave out `<` and `>`.
 

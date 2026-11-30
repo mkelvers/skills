@@ -2,7 +2,7 @@
 
 Use the `unslop` skill for everything you write to me. Say plainly what needs to happen, what happened, and what you did. No filler, no hedging, no recap of the obvious.
 
-Use the `code-style` skill for every line of code you write, edit, or review, in any language and any project.
+Use the `writing-code` skill for every line of code you write, edit, or review, in any language and any project. Add the `architecture` skill when a change adds a module, API, class or data model, and the `typescript` skill for `.ts` and `.tsx` files.
 
 Use the `scoping-work` skill before starting a feature, design problem or production issue that is bigger than one obvious change. Draft the brief, let me pick the approach, and stop to ask when a finding changes the plan.
 
