@@ -33,18 +33,26 @@ Match the `readonly __brand: "X"` shape. Don't invent a new convention.
 Model variants with a literal discriminant. Every variant shares the field name and each variant's value is unique, so impossible combinations can't be represented.
 
 ```ts
-// Don't. Boolean plus optionals lets contradictory states exist.
+// ✗ Boolean plus optionals lets contradictory states exist.
 type DiffState = {
   loading: boolean;
   diff?: GitDiff;
   error?: string;
 };
 
-// Do. Only valid states exist.
+// ✓ Only valid states exist.
 type DiffState =
-  | { kind: "loading" }
-  | { kind: "ready"; diff: GitDiff }
-  | { kind: "error"; error: string };
+  | {
+      kind: "loading";
+    }
+  | {
+      kind: "ready";
+      diff: GitDiff;
+    }
+  | {
+      kind: "error";
+      error: string;
+    };
 ```
 
 Pick one discriminant name (`kind`, `type`, `tag`) and stick to it.
@@ -58,7 +66,7 @@ Non-empty, through a variadic tuple:
 ```ts
 type NonEmpty<T> = [T, ...T[]];
 
-// Don't. T[] plus a length check every caller must repeat.
+// ✗ T[] plus a length check every caller must repeat.
 function pickWinner(entries: string[]): string {
   if (entries.length === 0) {
     throw new Error("no entries");
@@ -67,7 +75,7 @@ function pickWinner(entries: string[]): string {
   return entries[Math.floor(Math.random() * entries.length)];
 }
 
-// Do. An empty value of the type can't exist.
+// ✓ An empty value of the type can't exist.
 function pickWinner(entries: NonEmpty<string>): string {
   return entries[Math.floor(Math.random() * entries.length)];
 }
@@ -88,13 +96,13 @@ type Pairs<T> = [T, T][];
 A time range, as start plus duration:
 
 ```ts
-// Don't. A comment holds the invariant.
+// ✗ A comment holds the invariant.
 type TimeRange = {
   start: Date;
   end: Date; // start <= end
 };
 
-// Do. A negative range can't be written. Derive the end when needed.
+// ✓ A negative range can't be written. Derive the end when needed.
 type TimeRange = {
   start: Date;
   durationMs: number;
@@ -114,12 +122,12 @@ const sum = (values: number[]) => values.reduce((total, value) => total + value,
 Strengthen when the loose type forces a lie at a use site. The tells are `!`, `values[0] as T`, and a "should never happen" throw:
 
 ```ts
-// Don't. Partiality smuggled past the compiler.
+// ✗ Partiality smuggled past the compiler.
 function newestSession(sessions: Session[]): Session {
   return sessions.at(0)!;
 }
 
-// Do. Strengthen the input and the assertion disappears.
+// ✓ Strengthen the input and the assertion disappears.
 function newestSession(sessions: NonEmpty<Session>): Session {
   return sessions[0];
 }
@@ -132,12 +140,12 @@ Weakening the result to `Session | undefined` is the other total signature.
 External data is always `unknown`. Narrow before use.
 
 ```ts
-// Don't.
+// ✗ `any` turns off every check on the input.
 function handle(input: any) {
   return input.foo.bar;
 }
 
-// Do.
+// ✓ `unknown` forces a check before any access.
 function handle(input: unknown) {
   if (typeof input === "object" && input !== null && "foo" in input) {
     // narrowed, and the compiler checks every access
@@ -173,15 +181,15 @@ Use `safeParse` when failure is an expected branch. Use the equivalent inference
 Every `as` is a potential runtime crash. Cast only after the type system has verified the claim.
 
 ```ts
-// Don't.
+// ✗ The cast claims a shape nothing checked.
 const user = data as User;
 
-// Don't. The guard checks one field and claims the whole shape.
+// ✗ The guard checks one field and claims the whole shape.
 function isUser(data: unknown): data is User {
   return typeof data === "object" && data !== null && "id" in data;
 }
 
-// Do.
+// ✓ The schema checks the data, and the type follows it.
 const UserSchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -288,13 +296,13 @@ function draw(shape: Shape): void {
 `satisfies` validates without widening literal types.
 
 ```ts
-// Don't. Widens and loses the literal types.
+// ✗ Widens and loses the literal types.
 const config = {
   theme: "dark",
   columns: 3,
 } as Config;
 
-// Do. Validates and keeps the literal types.
+// ✓ Validates and keeps the literal types.
 const config = {
   theme: "dark",
   columns: 3,
@@ -315,13 +323,16 @@ Validate once where data crosses in. Trust types inside.
 When a `.proto`, OpenAPI spec, GraphQL schema or database migration already defines a shape, derive from the generated types instead of duplicating them.
 
 ```ts
-// Don't. A duplicate shape that drifts when the schema changes.
+// ✗ A duplicate shape that drifts when the schema changes.
 type CheckSummary = {
   totalCount: number;
-  checks: { name: string; status: string }[];
+  checks: {
+    name: string;
+    status: string;
+  }[];
 };
 
-// Do. Derive from the generated type.
+// ✓ Derive from the generated type.
 import type { ChecksMessage } from "./generated/checks";
 
 function renderChecks(summary: Pick<ChecksMessage, "totalCount" | "checks">) {
@@ -334,10 +345,10 @@ Reach for `Pick`, `Omit`, `Parameters`, `ReturnType`, `Awaited` and `typeof` bef
 ## Object args
 
 ```ts
-// Don't. Swap two arguments and it still compiles.
+// ✗ Swap two arguments and it still compiles.
 openFile(uri, startLine, endLine);
 
-// Do. Order-independent and self-documenting.
+// ✓ Order-independent and self-documenting.
 openFile({
   uri,
   selection: {
@@ -354,10 +365,10 @@ Skip this on hot paths: per-frame render, tokenizers, parsers, anything in a tig
 Throw classes callers can catch by type. Set `name`. Keep the cause when translating a lower-level error. A caught value is `unknown`, so narrow it with `instanceof` before reading it.
 
 ```ts
-// Don't. Callers parse the message to know what happened.
+// ✗ Callers parse the message to know what happened.
 throw new Error("NOT_FOUND");
 
-// Do.
+// ✓ A class callers can catch by type.
 export class OrderNotFoundError extends Error {
   constructor(readonly id: string, options?: ErrorOptions) {
     super(`Order ${id} does not exist`, options);
@@ -375,12 +386,12 @@ Return a discriminated union for expected outcomes the caller must branch on, su
 A type parameter carries a real relationship: what goes in decides what comes out.
 
 ```ts
-// Do. The item type flows from input to output.
+// ✓ The item type flows from input to output.
 function chunk<T>(values: readonly T[], size: number): T[][] {
   // ...
 }
 
-// Don't. The parameter adds nothing a plain type wouldn't.
+// ✗ The parameter adds nothing a plain type wouldn't.
 function wrap<T>(value: T) {
   return {
     value,
@@ -399,11 +410,11 @@ Use `null` or `undefined` only when absence is a real state, and model it explic
 Document exported functions, classes and types when they have requirements the types don't show: input assumptions, side effects, lifecycle, and failures callers handle differently. Describe behaviour, not the algorithm.
 
 ```ts
-// Don't. Restates the name.
+// ✗ Restates the name.
 /** Gets the order. */
 export async function order(id: string): Promise<Order> {}
 
-// Do. Says which identifier, and what happens when it's missing.
+// ✓ Says which identifier, and what happens when it's missing.
 /**
  * Loads an order by its public order number.
  *

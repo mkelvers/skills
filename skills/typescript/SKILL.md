@@ -1,45 +1,43 @@
 ---
 name: typescript
 description: Use when reading, writing or reviewing .ts or .tsx files, or when the user asks to audit or clean up a TypeScript codebase.
-paths: ["**/*.ts", "**/*.tsx"]
 ---
 
-# TypeScript best practices
-
-Apply **writing-code** too. The project's own choices come first: its validator, its error model, its rules on assertions.
-
-## Type system discipline
+# TypeScript
 
 Make the compiler reject impossible states, mismatched primitives and unhandled variants.
 
-- **Brand semantic primitives.** If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation.
-- **External data is untyped until parsed.** JSON, RPC payloads, CLI args, config, environment variables and database rows go through a parse function at the boundary that returns the typed model.
-- **Derive types from authoritative schemas.** When a schema owns a shape, derive the type from it instead of hand-rolling a parallel one.
+Apply **writing-code** as well. The project's own validator, error model and rules on assertions come first.
+
+## Principles
+
+- **Brand semantic primitives.** When two values share a primitive type but mean different things, give each its own type. Validate once, where the value is created.
+- **External data is untyped until parsed.** JSON, API responses, CLI args, config, environment variables and database rows go through a parse function at the boundary that returns a typed model.
+- **Derive types from the schema that owns the shape.** Never hand-write a second type for the same shape.
 
 ## Rules
 
 | Rule | Summary |
 |------|---------|
-| Discriminated unions | Model variants with a `kind` literal discriminant so impossible states can't be represented. No optional-field bags. |
-| Branded types | Brand primitives with `& { readonly __brand: "X" }` so they can't be mixed up. Validate once at the boundary. A brand comes from a verifying type guard (`input is AgentId`), never from `as`. |
-| Constructive modeling | Build the shape so the illegal value can't be constructed. `[T, ...T[]]` for non-empty, `[T, T][]` for even length, `start` plus `duration` for a range. |
-| Simplest total type | Keep `T[]` while every operation on it stays total. Strengthen to `NonEmpty<T>` only where the loose type forces `!`, a cast, or a "should never happen" throw. |
-| `unknown` over `any` | External data is `unknown`. |
-| Schemas before guards | Before hand-writing a type guard, use the repository's schema library and infer the type from the schema, such as `z.infer`. |
-| No `as` casts | Every `as` is a runtime crash waiting. Cast only after validation. |
-| Narrowing hierarchy | Discriminant switch > `in` operator > `typeof`/`instanceof` > user-defined type guard > `as`. |
-| Type guards | Must verify the claim. A lying guard is worse than `as`. Name them `isX` or `hasX`. |
-| Exhaustiveness | Inline `const _exhaustive: never = value;` in default arms so adding a variant breaks the build. |
-| `satisfies` over `as` | Validates the value without widening literal types. |
-| Boundary validation | Parse where data crosses in, into a named domain type. Trust types inside. |
-| Schema-derived types | Reach for `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof` before declaring a new interface. |
-| Object args | Pass objects, not positional args, so order is self-documenting. Skip on hot paths. |
-| Error classes | Throw classes with a `name`, keep the `cause`, narrow caught values with `instanceof`. Never throw strings. |
+| Discriminated unions | Model states as a union with a `kind` literal, not an object of optional fields. |
+| Branded types | `string & { readonly __brand: "UserId" }`. The brand comes from a type guard that checks, never from `as`. |
+| Constructive types | Shape the type so the bad value can't be built: `[T, ...T[]]` for non-empty, `start` plus `durationMs` for a range. |
+| Simplest total type | Keep `T[]` while every use works on an empty array. Strengthen only where the loose type forces `!` or a cast. |
+| `unknown`, not `any` | Data from outside is `unknown` until parsed. |
+| Schemas before guards | Use the project's schema library and `z.infer` before writing a type guard by hand. |
+| No `as` | Cast only after validation. Every other `as` is a crash the compiler can't see. |
+| Narrowing order | Discriminant, then `in`, then `typeof` or `instanceof`, then a type guard, then `as`. |
+| Honest type guards | A guard checks everything it claims. Name it `isX` or `hasX`. |
+| Exhaustive switches | End the `default` arm with `const _exhaustive: never = value;` so a new variant breaks the build. |
+| `satisfies`, not `as` | Checks a value against a type without widening its literals. |
+| Derived types | `Pick`, `Omit`, `ReturnType`, `Parameters`, `Awaited` and `typeof` before a new interface. |
+| Object arguments | Pass one object instead of several positional arguments, except on hot paths. |
+| Error classes | Throw classes with a `name` and a `cause`. Narrow caught values with `instanceof`. Never throw strings. |
 | Generics | A type parameter links input to output. Start concrete. |
-| Absence | `null` or `undefined` only for a real state. Don't make a field optional to avoid deciding. |
-| TSDoc | Document exports whose requirements the types don't show: assumptions, side effects, failures. |
+| Absence | `null` or `undefined` only when absence is a real state. |
+| TSDoc | On exports whose requirements the types don't show: assumptions, side effects, failures. |
 
-Examples: [references/patterns.md](references/patterns.md). Repository-wide audit or cleanup: [references/audit.md](references/audit.md).
+Examples for every rule: [patterns.md](references/patterns.md). For a repository-wide audit or cleanup: [audit.md](references/audit.md).
 
 ## Before you finish
 
