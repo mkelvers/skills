@@ -1,0 +1,3 @@
+interface:
+  display_name: "Testing"
+  short_description: "Test behaviour, not internals, and prove it works"
