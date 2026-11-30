@@ -1,0 +1,3 @@
+interface:
+  display_name: "Explaining code"
+  short_description: "Explain how code works and why, with file references"
