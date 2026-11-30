@@ -48,5 +48,3 @@ Check the real result before saying it works: run the feature, open the page, ca
 - No new test asserts on private helpers or internal call order.
 - Mocks cover only what can't run locally.
 - Your report says what you ran and what you saw.
-
-Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT. See [LICENSE-pstack.txt](LICENSE-pstack.txt).

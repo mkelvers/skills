@@ -72,7 +72,7 @@ skill:       reflect
 
 ## Credits
 
-Several skills adapt [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). The `design` skill adapts work by Emil Kowalski (MIT), Vercel Labs (MIT) and the frontend-design skill (Apache 2.0). Each adapted skill carries its source's license file.
+The `design` skill adapts work by Emil Kowalski (MIT), Vercel Labs (MIT) and the frontend-design skill (Apache 2.0), and carries their license files.
 
 ## License
 

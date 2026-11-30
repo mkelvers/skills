@@ -14,5 +14,3 @@ Say your last message again, shorter and in plain words, so the user understands
 4. Talk like one developer to another at the next desk.
 
 Don't add new information, and don't drop a decision or an action the user has to take.
-
-Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT. See [LICENSE-pstack.txt](LICENSE-pstack.txt).

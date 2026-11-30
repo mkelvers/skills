@@ -55,5 +55,3 @@ When the user says "reflect", or corrects the same mistake twice:
 - The folder name matches `name`, and the validator passes.
 - Every line in the body changes what the agent does.
 - `AGENTS.md` and the README list the skill.
-
-Voice and reflect step adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT. See [LICENSE-pstack.txt](LICENSE-pstack.txt).

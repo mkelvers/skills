@@ -47,5 +47,3 @@ Examples: [references/patterns.md](references/patterns.md). Repository-wide audi
 - Every external value goes through a schema before the code relies on its shape.
 - No new `as`, `!` or `any` without a check right before it.
 - Every switch over a union ends in a `never` check.
-
-Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT. See [LICENSE-pstack.txt](LICENSE-pstack.txt).

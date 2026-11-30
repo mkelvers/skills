@@ -60,5 +60,3 @@ Three to five bullets naming the file or behaviour.
 ## How I checked
 The commands you ran and what you saw.
 ```
-
-Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT. See [LICENSE-pstack.txt](LICENSE-pstack.txt).

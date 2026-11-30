@@ -30,5 +30,3 @@ Answer from the record, not the code. Read the commits that added the code and e
 | Use the code's names | Function and file names in code font, so the user can search for them. |
 | Diagrams only when needed | When the flow branches or loops in a way a list can't show. |
 | Read-only | Don't change code. Mention a bug you spot in one line at the end. |
-
-Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT. See [LICENSE-pstack.txt](LICENSE-pstack.txt).
