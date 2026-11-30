@@ -38,8 +38,8 @@ Start from [SKILL.template.md](assets/SKILL.template.md).
 1. Get from the user, unless they already said: what the agent should do differently, when it should trigger, and one bad result they keep getting.
 2. Check that no existing skill covers it. Prefer editing a skill to adding one.
 3. Write it in the voice above.
-4. Add a row to the table in `AGENTS.md` and a line to the README.
-5. Run `python3 check.py` from the repository root. It validates every skill and checks both lists. Then run `python3 link.py`.
+4. Validate: `python3 scripts/validate.py path/to/skill` from this skill's folder.
+5. Add a row to the table in `AGENTS.md` and a line to the README, then run `python3 link.py`.
 6. Give the user two or three prompts that should trigger it and one that looks similar but shouldn't. If it doesn't trigger, fix the description first.
 
 ## Reflect
