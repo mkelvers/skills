@@ -53,6 +53,16 @@ When there is one, turn the reduced case into a failing test, watch it fail, fix
 
 Search for the debug tag and remove every hit. Delete throwaway harnesses. State the confirmed cause in the commit or pull request message.
 
+## Production incidents
+
+When the symptom is in a deployed environment, the loop starts with the state of the system, not the code.
+
+- Write the symptom, when it started, and the last deploy or config change before it: "Settings load with empty controls since the subtitle-settings deploy."
+- Check versions before code. Confirm every service runs the expected build and look for tasks that failed to start or rolled back. A deploy tool that reports success only means it accepted the image, not that every service started.
+- Report what you found before proposing a fix, so the user can confirm the causal story.
+- Present the emergency fix, the guard against a repeat, and any process change as three separate decisions. Bundled together, the user gets a process they didn't choose and will drop.
+- Write the failure mode in one sentence in the pull request or runbook: "A deploy can leave the web on new code and the API on old code when the API refuses to start, and the deploy tool still reports success."
+
 ## When not to use this
 
 A typo, a failing type check with an obvious message, or a bug whose cause is already stated in the error doesn't need a loop. Fix it, and confirm with the check that reported it.
