@@ -18,7 +18,7 @@ Load every skill that matches. Most code changes use several.
 | Docs, READMEs, commit messages and pull request descriptions | `technical-writing` |
 | "How does X work" or "why is it like this" | `explaining-code` |
 | Pages, components, UI and animation | `design` |
-| A new skill | `skill-creator` |
+| Making or changing a skill, or "reflect" | `writing-skills` |
 
 ## Always
 

@@ -23,4 +23,4 @@ When you change a rule, change it in the one skill that owns it and leave the ot
 
 ## Adding a skill
 
-Use the `skill-creator` skill. Then add a row to the table in `AGENTS.md` and in the README, and run `python3 link.py`.
+Use the `writing-skills` skill. Then add a row to the table in `AGENTS.md` and in the README, and run `python3 link.py`.
