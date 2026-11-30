@@ -1,41 +1,51 @@
 ---
 name: typescript
-description: Applies the user's TypeScript rules (parse external data at the boundary, no unchecked casts, unions for states, typed errors); use when writing, editing or reviewing .ts or .tsx files, or auditing a TypeScript codebase.
+description: TypeScript best practices. Use when reading, writing or reviewing any .ts or .tsx file, or auditing a TypeScript codebase.
+paths: ["**/*.ts", "**/*.tsx"]
 ---
 
-# TypeScript
+# TypeScript best practices
 
-Let the compiler prove the code is right, instead of telling it to trust you.
+Apply **writing-code** too. The project's own choices come first: its validator, its error model, its rules on assertions.
 
-This adds to the writing-code skill, which still applies. The project's own choices come first: its validator, its error model, its rules on assertions.
+## Type system discipline
+
+Make the compiler reject impossible states, mismatched primitives and unhandled variants.
+
+- **Brand semantic primitives.** If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation.
+- **External data is untyped until parsed.** JSON, RPC payloads, CLI args, config, environment variables and database rows go through a parse function at the boundary that returns the typed model.
+- **Derive types from authoritative schemas.** When a schema owns a shape, derive the type from it instead of hand-rolling a parallel one.
 
 ## Rules
 
-**External data is `unknown` until a schema checks it.** Types don't exist at runtime, so they can't check a request body, an API response, an environment variable or decoded JSON. Parse it once where it enters, and derive the type from the schema with the project's validator (`z.infer` for Zod). Don't declare an interface beside a schema for the same shape; nothing keeps the two in step.
+| Rule | Summary |
+|------|---------|
+| Discriminated unions | Model variants with a `kind` literal discriminant so impossible states can't be represented. No optional-field bags. |
+| Branded types | Brand primitives with `& { readonly __brand: "X" }` so they can't be mixed up. Validate once at the boundary. A brand comes from a verifying type guard (`input is AgentId`), never from `as`. |
+| Constructive modeling | Build the shape so the illegal value can't be constructed. `[T, ...T[]]` for non-empty, `[T, T][]` for even length, `start` plus `duration` for a range. |
+| Simplest total type | Keep `T[]` while every operation on it stays total. Strengthen to `NonEmpty<T>` only where the loose type forces `!`, a cast, or a "should never happen" throw. |
+| `unknown` over `any` | External data is `unknown`. |
+| Schemas before guards | Before hand-writing a type guard, use the repository's schema library and infer the type from the schema, such as `z.infer`. |
+| No `as` casts | Every `as` is a runtime crash waiting. Cast only after validation. |
+| Narrowing hierarchy | Discriminant switch > `in` operator > `typeof`/`instanceof` > user-defined type guard > `as`. |
+| Type guards | Must verify the claim. A lying guard is worse than `as`. Name them `isX` or `hasX`. |
+| Exhaustiveness | Inline `const _exhaustive: never = value;` in default arms so adding a variant breaks the build. |
+| `satisfies` over `as` | Validates the value without widening literal types. |
+| Boundary validation | Parse where data crosses in, into a named domain type. Trust types inside. |
+| Schema-derived types | Reach for `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof` before declaring a new interface. |
+| Object args | Pass objects, not positional args, so order is self-documenting. Skip on hot paths. |
+| Error classes | Throw classes with a `name`, keep the `cause`, narrow caught values with `instanceof`. Never throw strings. |
+| Generics | A type parameter links input to output. Start concrete. |
+| Absence | `null` or `undefined` only for a real state. Don't make a field optional to avoid deciding. |
+| TSDoc | Document exports whose requirements the types don't show: assumptions, side effects, failures. |
 
-**Show the compiler the evidence.** Narrow with a discriminant, `in`, `typeof` or a type guard that really checks. `as`, `!` and `as unknown as` tell the compiler to stop checking, and the bug moves to runtime. A type guard that lies is worse than `as`, because its name says it's safe.
-
-**Model states as unions.** A value that can be loading, failed or done is a discriminated union, not an object of optional fields. End a `switch` over it with a `never` check, so adding a state breaks the build where it isn't handled.
-
-```ts
-// ❌ The cast hides that the response might not be an order.
-const order = (await response.json()) as Order;
-
-// ✅ The schema checks it, and the type follows the schema.
-const order = OrderSchema.parse(await response.json());
-```
-
-**Prefer `satisfies` to `as`** when you want a literal checked against a type without widening it.
-
-**Derive types instead of copying them.** Reach for `Pick`, `Omit`, `ReturnType`, `Parameters` and `typeof` before declaring a parallel interface.
-
-**Throw `Error` objects with a `cause`.** Never throw strings, and narrow a caught value before reading it.
-
-Details, examples and the review checklist are in [typescript.md](references/typescript.md). For a repository-wide audit or cleanup, read [audit.md](references/audit.md).
+Examples: [references/patterns.md](references/patterns.md). Repository-wide audit or cleanup: [references/audit.md](references/audit.md).
 
 ## Before you finish
 
-- `tsc` (or the project's type-check script) passes with no new suppressions.
+- The type check passes with no new suppressions.
 - Every external value goes through a schema before the code relies on its shape.
-- No new `as`, `!` or `any`, unless it comes right after a check and says why.
+- No new `as`, `!` or `any` without a check right before it.
 - Every switch over a union ends in a `never` check.
+
+Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT. See [LICENSE-pstack.txt](LICENSE-pstack.txt).
