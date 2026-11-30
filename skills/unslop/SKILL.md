@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Makes every reply short, plain and answer-first, and cuts AI writing patterns; always trigger whenever the AI writes a response to the user, a commit message or pull request text.
+description: Use for every reply to the user, and for every commit message and pull request text.
 ---
 
 # Unslop

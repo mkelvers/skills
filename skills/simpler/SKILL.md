@@ -1,6 +1,6 @@
 ---
 name: simpler
-description: Restates the agent's last message in plain, short language; use only when the user types /simpler.
+description: Use only when the user types /simpler.
 disable-model-invocation: true
 ---
 

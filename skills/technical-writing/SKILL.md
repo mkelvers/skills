@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Docs, READMEs, commit messages and pull request descriptions. Use whenever writing or editing any of these.
+description: Use when writing or editing docs, a README, a commit message or a pull request description.
 ---
 
 # Technical writing

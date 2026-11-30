@@ -1,6 +1,6 @@
 ---
 name: writing-code
-description: How code reads, in any language. Layout, control flow, names, helpers, errors, comments, markup and lint. Use whenever writing, editing or reviewing code.
+description: Use whenever writing, editing or reviewing code in any language, and before committing code.
 ---
 
 # Writing code

@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Tests that check behaviour, not internals, and proof that a change works on the real thing. Use when writing, changing or reviewing tests, or before saying something works.
+description: Use when writing, changing or reviewing tests, when deciding whether a change needs a test, or before saying something works or is done.
 ---
 
 # Testing

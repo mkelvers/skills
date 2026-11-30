@@ -1,6 +1,6 @@
 ---
 name: architecture
-description: Sketch data shapes, state ownership and module structure before code. Use when a change adds a module, API, class or data model, crosses a function boundary, or the user asks how to structure something.
+description: Use when a change adds a module, API, class or data model, when code crosses a function or module boundary, or when the user asks how to structure, design or organise something.
 ---
 
 # Architecture

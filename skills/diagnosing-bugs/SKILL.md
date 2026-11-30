@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Diagnoses bugs by building a failing check before theorising; use when something is broken, erroring, failing, flaky or slow, or the user asks to debug.
+description: Use when something is broken, erroring, failing, flaky or slow, when a deploy went wrong, or when the user says debug, it doesn't work, or fix this bug.
 ---
 
 # Diagnosing bugs

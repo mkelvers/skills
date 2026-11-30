@@ -1,9 +1,9 @@
 ---
-name: explaining-code
-description: Explain how code works or why it was built that way, with file and commit references, at the user's level. Use for "how does X work", "walk me through", "where should this live", "why is it like this" or "why did we pick Y".
+name: explain
+description: Use when the user asks how something works, asks to walk through code, asks where something should live, or asks why something is built this way or why a decision was made.
 ---
 
-# Explaining code
+# Explain
 
 Leave the user with a picture of the code they can work from on their own. The user is early in their career. Use plain words, explain each term once, and skip the tools they use daily.
 

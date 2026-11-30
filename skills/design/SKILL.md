@@ -1,6 +1,6 @@
 ---
 name: design
-description: Builds, restyles and reviews web UI, landing pages, Figma files and motion; use for any interface, page, animation, mobile-web or accessibility work.
+description: Use when building, restyling or reviewing a page, component, landing page, Figma file or animation, or for mobile-web and accessibility work.
 ---
 
 # Design

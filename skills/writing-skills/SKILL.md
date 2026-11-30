@@ -1,6 +1,6 @@
 ---
 name: writing-skills
-description: Write, edit or review an agent skill, and turn lessons from a session into skill edits. Use when the user wants to make, change or improve a skill, or says "reflect".
+description: Use when the user wants to make, change, review or improve a skill, or says reflect.
 ---
 
 # Writing skills
@@ -14,7 +14,8 @@ A skill is a folder with a `SKILL.md` that an agent loads at the right moment an
 | When in doubt, delete | Keep only prose that changes a decision. The agent already knows everything general. |
 | Tell, don't justify | Tell the agent to do the thing. Give a reason only when the rule is confusing without one. |
 | Rules in a table | `Rule` and `Summary` columns. Add an `Apply when` column for principles. |
-| Examples in references | Short `// Don't.` and `// Do.` pairs. Long examples go in `references/patterns.md`. |
+| Examples in references | Short `// Don't.` and `// Do.` pairs, or ✗ and ✓ in text blocks. Long examples go in `references/patterns.md`. |
+| No emoji | Use the plain ✗ and ✓ marks, never coloured emoji. |
 | Imperative | "Read the diff first", not "The agent should read the diff". |
 | Delegate by name | Point at another skill in bold, such as **testing**. Don't restate it. |
 | Structure beats prose | If a lint, type, script or test can enforce a rule, build that instead and drop the prose. |
@@ -22,7 +23,7 @@ A skill is a folder with a `SKILL.md` that an agent loads at the right moment an
 
 ## Shape
 
-- **Frontmatter.** `name` matches the folder: lowercase, hyphens, a plain noun or an action (`architecture`, `writing-code`). `description` says what it is, then "Use when..." or "Use for..." with the words a user would type. Keep it under 300 characters, with no `<` or `>`. Optional fields: [frontmatter.md](references/frontmatter.md).
+- **Frontmatter.** `name` matches the folder: lowercase, hyphens, a plain noun or an action (`architecture`, `writing-code`). `description` is the trigger, not a summary. It says only when the skill should load: "Use when..." followed by the situations and the words a user would type. The name already says what the skill is. Keep it under 300 characters, with no `<` or `>`. Optional fields: [frontmatter.md](references/frontmatter.md).
 - **Body.** A title, one line on the goal, then a rule table or numbered steps. End with "Before you finish" when the output is checkable. Under 100 lines.
 - **`references/`** for detail needed only sometimes. Link each file from `SKILL.md`, one level deep.
 - **`scripts/`** for work that must be identical every time. Python, standard library only. Run each one before finishing.
