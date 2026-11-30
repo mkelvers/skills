@@ -62,3 +62,5 @@ This covers replies, summaries, commit messages and pull request text. It doesn'
 - The first line gives the result or the answer.
 - The user can act on the reply without reading it twice.
 - Delete the last paragraph. If nothing the user needs went with it, leave it deleted.
+
+Rules adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT. See [LICENSE-pstack.txt](LICENSE-pstack.txt).
