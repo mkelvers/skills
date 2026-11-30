@@ -15,7 +15,6 @@ Load every skill that matches. Most code changes use several.
 | `.ts` and `.tsx` files | `typescript`, on top of `writing-code` |
 | Writing or changing tests, and before saying something works | `testing` |
 | Something broken, failing, flaky or slow | `diagnosing-bugs` |
-| Docs, READMEs, commit messages and pull request descriptions | `technical-writing` |
 | "How does X work" or "why is it like this" | `explain` |
 | Pages, components, UI and animation | `design` |
 | Making or changing a skill, or "reflect" | `writing-skills` |

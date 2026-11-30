@@ -1,6 +1,6 @@
 ---
 name: writing-code
-description: Use whenever writing, editing or reviewing code in any language, and before committing code.
+description: Use whenever writing, editing or reviewing code in any language, and before committing code or writing a commit message.
 ---
 
 # Writing code
@@ -55,6 +55,16 @@ Read the diff against the base branch and remove AI slop:
 - Anything inconsistent with the surrounding file.
 
 Keep behaviour unchanged unless you're fixing a clear bug.
+
+## Commits
+
+Use the repository's format. The user's repositories use Conventional Commits: `type(scope): summary`, with `feat`, `fix`, `refactor`, `docs`, `chore` or `style`.
+
+| Rule | Summary |
+|------|---------|
+| Say what changed | Imperative and lowercase, under about 70 characters. |
+| Body only for why | Add one when the reason isn't obvious from the summary. |
+| One change per commit | Split unrelated changes. |
 
 ## The user's own projects
 
