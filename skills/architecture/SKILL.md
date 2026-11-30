@@ -30,18 +30,28 @@ Details and examples for classes and state: [classes-and-state.md](references/cl
 ## Example
 
 ```ts
-// Don't. Two flags that must agree. Nothing stops loading and error both being set.
+// ✗ Two flags that must agree. Nothing stops `loading` and `error` both being set.
 interface Upload {
   loading: boolean;
   error?: string;
   url?: string;
 }
+```
 
-// Do. Each state holds only what exists in it.
+```ts
+// ✓ Each state holds only what exists in it.
 type Upload =
-  | { status: "loading" }
-  | { status: "failed"; error: string }
-  | { status: "done"; url: string };
+  | {
+      status: "loading";
+    }
+  | {
+      status: "failed";
+      error: string;
+    }
+  | {
+      status: "done";
+      url: string;
+    };
 ```
 
 ## Before you finish
