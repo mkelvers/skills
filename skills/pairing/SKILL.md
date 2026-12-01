@@ -40,16 +40,15 @@ Explain each new term the first time it comes up, in one line: Swarm, a GPU driv
 
 ## 3. Write the problem together
 
-Once the facts are in, write the problem statement and show it next to what the user first said, so they see how a sharp one reads.
+Once the facts are in, write the problem statement and show it next to what the user first said, so they see how a sharp one reads. Show it as a markdown table, never a code block. A code block wraps long lines mid-word and is hard to read.
 
-```text
-Noticed:     battery dies whenever upscaling runs
-Problem:     upscaling runs on the CPU at 100% for ~1 h per 1080p image;
-             the GPU is idle because Swarm can't pass it to the container
-Constraints: no new hardware, config changes only, reversible
-Done when:   an image finishes in minutes, the battery lasts, quality is as good
-Not doing:   other GPU work
-```
+| | |
+|---|---|
+| Noticed | Battery dies whenever upscaling runs |
+| Problem | Upscaling runs on the CPU at 100% for about 1 h per 1080p image. The GPU is idle because Swarm can't pass it to the container. |
+| Constraints | No new hardware, config changes only, reversible |
+| Done when | An image finishes in minutes, the battery lasts, quality is as good |
+| Not doing | Other GPU work |
 
 Ask the user to confirm or fix it before going further.
 
@@ -96,14 +95,16 @@ When a finding changes what the goal is worth, stop and offer: ship a smaller ve
 
 ## 10. Close with what was learned
 
-```text
-Problem:      ...
-Decided:      what the user chose, and why
-Measured:     before and after
-Failure mode: one sentence, if something broke
-Learned:      1 to 3 things the user met, one line each
-Parked:       ...
-```
+Use a markdown table, like the problem statement.
+
+| | |
+|---|---|
+| Problem | ... |
+| Decided | What the user chose, and why |
+| Measured | Before and after |
+| Failure mode | One sentence, if something broke |
+| Learned | 1 to 3 things the user met, one line each |
+| Parked | ... |
 
 ## Before you finish
 
