@@ -42,6 +42,7 @@ In an existing product, its stack, components and tokens come first. A screen th
 - The intent is clear in five seconds, with one primary action per screen.
 - Every value comes from the planned system or the product's tokens.
 - Nothing on the page is one of the generated defaults unless the brief asked for it.
+- No explanatory text the context already makes clear. Any explanation left sits in a tooltip or popover ([visual.md → Copy](references/visual.md#copy)).
 - Hover, focus, loading, empty and error states exist.
 - You looked at it rendered, at desktop and phone widths.
 

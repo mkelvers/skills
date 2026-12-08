@@ -78,6 +78,30 @@ Type carries most of a page's personality, and most of its polish.
 
 Words are part of the design. Copy can make a page feel as templated as its layout.
 
+**Less text.** Assume the reader works it out from context. A clear label, a sensible default and the right control explain more than a paragraph. Agents over-explain because they fear ambiguity; users handle it fine. This applies to every surface: section intros, nav items, buttons, links, inputs, settings.
+
+| Rule | Summary |
+| --- | --- |
+| Label, don't describe | A setting gets its name and its control. No sentence under it saying what it does. |
+| Nav items are one or two words | No subtitle under each item. |
+| Explanations go behind a trigger | If one is truly needed, put it in a tooltip on an info icon or in a popover, not inline. |
+| Icon buttons for secondary actions | Use an icon with a tooltip and `aria-label` instead of a text link or a sentence. |
+| No how-it-works paragraphs | Don't explain the system's internals (fallback order, what we build from your input). Show the state instead. |
+| Placeholders show the format | `https://….quiknode.pro/…`, not a paragraph about the URL's parts. |
+| Cut until it breaks | Delete each line of supporting text. Put it back only if the screen stops making sense. |
+
+```text
+✗ Providers
+  The free endpoints limit the number of requests... Give the key of a provider:
+  its free plan is enough for the checks. Onay then builds the endpoint of each chain.
+  dRPC                              Get a key from drpc.org ↗
+  [ dRPC API key            ] [ Test and save ]
+
+✓ Providers
+  dRPC  (i)                                          [↗]
+  [ API key                 ] [ Save ]
+```
+
 - Write from the user's side, in plain language: a user manages notifications, not webhook config.
 - Buttons say what happens: "Save changes", "Start free trial", never "Submit" or "Learn more". The same action keeps its name through the flow: "Publish" produces "Published".
 - Use real, specific content, not placeholder text. On a real product, never invent prices, statistics, testimonials or logos; leave a marked placeholder instead.
@@ -101,6 +125,7 @@ These are the defaults generated pages fall into whatever the subject. Each is l
 - One word of a headline in a different colour, italic or weight.
 - Metadata joined with middle dots (`A · B · C`), labels like "WORD — fragment", a `→` on every link and button.
 - A monospace face for small labels with no data reason.
+- Helper text under every heading, nav item, field and button, explaining what the UI already shows.
 
 **Colour and texture**
 
@@ -124,4 +149,4 @@ The details that separate built from assembled. Check them on every page.
 
 Render the page and look at a screenshot at desktop and phone widths before calling it done. Most design problems are invisible in code.
 
-Then critique it as the person would: does the squint test pass, does anything compete with the primary action, does any part look like the generated defaults above? Finally, remove one thing. A design is usually improved more by the element you take away than the one you add.
+Then critique it as the person would: does the squint test pass, does anything compete with the primary action, does any part look like the generated defaults above? Finally, remove one thing, and every sentence the screen makes sense without. A design is usually improved more by the element you take away than the one you add.
