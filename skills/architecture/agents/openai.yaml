@@ -1,3 +1,0 @@
-interface:
-  display_name: "Architecture"
-  short_description: "Design data shapes, state and modules before code"

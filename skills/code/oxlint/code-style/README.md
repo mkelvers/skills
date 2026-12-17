@@ -1,6 +1,6 @@
 # code-style oxlint plugin
 
-Lint rules for the parts of the writing-code skill a linter can check. The plugin keeps the name `code-style` so projects that already vendor it keep their rule names. This is for the user's own JavaScript and TypeScript projects. Don't add it to a codebase they don't own.
+Lint rules for the parts of the code skill a linter can check. The plugin keeps the name `code-style` so projects that already vendor it keep their rule names. This is for the user's own JavaScript and TypeScript projects. Don't add it to a codebase they don't own.
 
 ## Setup
 
@@ -21,7 +21,7 @@ The skill holds the original. Change a rule there, then copy the folder into eac
 | `name-context` | A value or function that repeats its folder or file name. | naming |
 | `name-length` | Names of more than three words. | naming |
 | `no-wrappers` | Functions that only forward their arguments to another call. | helpers |
-| `no-module-let` | Module-level `let` or `var`. | architecture skill |
+| `no-module-let` | Module-level `let` or `var`. | classes-and-state |
 | `no-loose-functions` | Non-exported top-level functions. Strict: pushes every helper inline or into a class. | helpers |
 | `no-single-use-constants` | Module-level constants read once. Strict. | helpers |
 | `no-swallowed-errors` | `catch` blocks and `.catch()` callbacks that drop the error. | errors |

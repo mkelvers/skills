@@ -1,26 +1,21 @@
 # Agent instructions
 
-Use the `unslop` skill for everything you write to me. Lead with the result, keep it short, and write so I understand it on one read.
+Use `unslop` for everything you write to me. Conclusion first, then stop.
 
-## Which skill to use
+## Skills
 
-Load every skill that matches. Most code changes use several.
+- `ask-first` before anything bigger than a tiny obvious change. I make the decisions.
+- `code` for any code.
+- `design` for anything visual.
 
-| When | Skill |
-| --- | --- |
-| Every reply, commit message and pull request text | `unslop` |
-| A feature, design problem or production issue bigger than one obvious change, a vague request, a failed fix, or "it doesn't work" | `pairing`, before anything else. Start from what I noticed, find the cause with me, explain each step, let me pick the approach, and offer me the next checks when something fails. |
-| A change that adds a module, API, class or data model | `architecture` |
-| Every line of code you write, edit or review | `writing-code` |
-| `.ts` and `.tsx` files | `typescript`, on top of `writing-code` |
-| Writing or changing tests, and before saying something works | `testing` |
-| Something broken, failing, flaky or slow | `diagnosing-bugs` |
-| "How does X work" or "why is it like this" | `explain` |
-| Pages, components, UI and animation | `design` |
-| Making or changing a skill, or "reflect" | `writing-skills` |
+MUST, MUST NOT, SHOULD and MAY follow RFC 2119. Treat every methodology a skill names as a requirement, and let the skill's own words override your reading of it. Show evidence that you met it. If you can't meet it, tell me and stop. Knowing a method is not proof that you followed it.
+
+When I ask how or why something works, read the real code and its git history, then explain it simply. Don't change anything.
+
+Keep skills few and short: one idea, a few plain sentences. Edit an existing one before adding another, and show me the change first.
 
 ## Always
 
-Plan for the long term. Before recommending or building anything, name what it costs to maintain, migrate, and undo in a year, and pick the option that holds up, not the one that is fastest today. State the future cost in the answer.
+Plan for the long term. Before recommending or building anything, name what it costs to maintain, migrate, and undo in a year, and pick the option that holds up, not the one that is fastest today. Give the future cost in one short sentence.
 
 For any question about a library, framework, SDK, API, or CLI, fetch current docs with Context7 instead of answering from memory. Call `resolve-library-id` (skip it if I give a `/org/project` ID), pick the best match by name, relevance, reputation, and benchmark score, then call `query-docs` with my full question and answer from the result.

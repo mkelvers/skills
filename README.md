@@ -14,16 +14,10 @@ python3 link.py
 
 ## skills
 
-- [`pairing`](skills/pairing/SKILL.md) works through bigger tasks with me, from what i noticed to a fix i understand.
-- [`architecture`](skills/architecture/SKILL.md) settles data shapes, state and modules before code.
-- [`writing-code`](skills/writing-code/SKILL.md) sets how code reads: layout, names, helpers, errors, lint and commits.
-- [`typescript`](skills/typescript/SKILL.md) adds branded types, unions, schemas at the boundary and no unchecked casts.
-- [`testing`](skills/testing/SKILL.md) keeps tests on behaviour and proves changes on the real thing.
-- [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) builds a failing check before guessing at causes.
-- [`explain`](skills/explain/SKILL.md) shows how code works, and why it was built that way.
+- [`ask-first`](skills/ask-first/SKILL.md) finds the cause, then lets me pick each step.
+- [`code`](skills/code/SKILL.md) keeps code small, readable and tested.
 - [`design`](skills/design/SKILL.md) covers pages, components, ui and animation.
-- [`unslop`](skills/unslop/SKILL.md) keeps replies short, plain and answer-first.
-- [`writing-skills`](skills/writing-skills/SKILL.md) makes and edits skills, and turns a session's lessons into edits when i say "reflect".
+- [`unslop`](skills/unslop/SKILL.md) keeps replies short and answer-first.
 
 ## license
 

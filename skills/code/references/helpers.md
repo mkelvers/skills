@@ -1,6 +1,6 @@
 # Helpers, constants and wrappers
 
-Where small pieces of code go inside a file. For classes, state and module design, use the architecture skill.
+Where small pieces of code go inside a file. For classes, state and module design, see [classes-and-state.md](classes-and-state.md).
 
 ## Helpers
 
