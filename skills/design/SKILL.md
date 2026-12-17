@@ -5,11 +5,11 @@ description: Use when building, restyling or reviewing a page, component, landin
 
 # Design
 
-Make interfaces that are clear at a glance, consistent in every detail, and look like the person asked for them, not like a generated template.
+The visitor gives this page five seconds and has seen a thousand generated templates. Design by Dieter Rams's rule: as little design as possible.
 
-Good-looking UI is mostly learnable: a clear hierarchy, a small system of sizes and colours used consistently, and the details most pages skip. Taste is the rest, and it belongs to the person you're designing for. You get it from them through examples, not by guessing. Guessing intent and filling the gap with decoration is how designs get rejected.
+Get hierarchy, spacing and colour from *Refactoring UI*. Group things by Gestalt proximity. It must pass the squint test: blur the page, and the main action still stands out.
 
-In an existing product, its stack, components and tokens come first. A screen that looks great but doesn't match the rest of the product looks broken.
+Taste belongs to the user. Get it from examples they like, not by guessing. In an existing product, its components and tokens come first.
 
 ## How to work
 
