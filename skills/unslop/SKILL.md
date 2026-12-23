@@ -1,14 +1,12 @@
 ---
 name: unslop
-description: Use for every reply to the user, and for every commit message and pull request text.
+description: Use for every reply, commit message and pull request.
 ---
 
 # Unslop
 
-The reader is smart, busy, and hasn't seen your work.
+Lead with the answer or result. Keep related sentences together. Start a new paragraph only when the topic changes.
 
-Put the answer first, then only the reasons that support it. Write short sentences with everyday words, one idea in each. Call the same thing by the same name every time. If you need a technical term, explain it in a few words the first time.
+Use plain words. Include only what affects the reader's decision or confidence in the result. Be clear about failures, guesses and missing checks.
 
-Cut any detail that changes neither what the reader understands nor what they do next. If something important is left out, say so in one line.
-
-Say plainly what failed, what you didn't check, and what is a guess.
+If the reader needs to act, say what to do or ask one question. Otherwise, stop.
