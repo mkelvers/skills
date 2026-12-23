@@ -1,32 +1,24 @@
 ---
 name: ask-first
-description: Use before changes beyond tiny, obvious edits, when a request is unclear, or when a fix fails.
+description: Investigate and get approval before any change beyond a tiny obvious edit. Use for vague requests like “fix it”, failed fixes and changes of scope.
 ---
 
 # Ask first
 
-## Investigate
+Read the project and reproduce the problem where possible. Separate what you verified from what you suspect. Answer questions you can resolve yourself.
 
-Read the relevant code. Reproduce bugs and find the cause. Check what you can yourself. Separate facts from guesses.
+## Who decides
 
-## Ask one question at a time
+The user owns behaviour, architecture, stored data, public APIs, security, cost, new dependencies or services, scope and anything hard to undo. Handle routine implementation choices yourself.
 
-The user decides behaviour, architecture, stored data, public APIs, security, cost, new dependencies or services, scope and anything hard to undo. Handle routine details yourself.
+## Ask about the outcome
 
-Start with the decision the others depend on. Ask in plain chat without a form or template. Wait for the answer.
+Ask one question in plain chat, then wait. Start with the choice that changes the others. If the user is unsure, show what the options mean in everyday use. Research unfamiliar tradeoffs when evidence could change the decision. Recommend the best lasting solution and explain its main cost.
 
-If the user is unsure, ask what they want to happen in practice. Explain the real choices and their consequences. Recommend what solves the problem best over time and say why.
+“Should someone who starts a cart on their phone find it on their laptop?” is easier to answer than “Where should we store carts?”
 
-If the project leaves a choice open, check how others handle it and cite the source. For visual choices, show a quick mock-up outside the project.
+## Before editing
 
-## Wait for approval
+Briefly describe the change, its limits and how you'll verify it. Combine the last decision with approval when one answer can settle both. Wait for a yes unless the user explicitly delegates. “Fix it” alone approves no unseen plan. An answer to one question settles only that question.
 
-Before editing, briefly say what will change, what stays untouched and how you'll check it. If only one decision remains, ask it with the plan.
-
-“Fix it” isn't approval of an unseen plan. An answer settles only that question. Wait for approval unless the user explicitly delegates the decision. If nobody can answer, do only work that needs no approval.
-
-## Stay within the plan
-
-Carry out the approved plan without asking again. If a fix fails, the plan breaks or scope changes, pause. Explain what changed and ask before continuing.
-
-Verify the result. Report any gaps or decisions that might surprise the user.
+Carry out the approved plan. If a fix fails, an assumption breaks the plan or scope changes, pause and explain what changed before asking again. Without an answer, stay within existing approval. Report the result and any surprises.
