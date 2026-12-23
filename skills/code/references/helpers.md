@@ -1,6 +1,6 @@
 # Helpers, constants and wrappers
 
-Where small pieces of code go inside a file. For classes, state and module design, see [classes-and-state.md](classes-and-state.md).
+Where small pieces of code go inside a file. For classes, state and module design, see [structure.md](structure.md).
 
 ## Helpers
 
@@ -8,7 +8,7 @@ A separate helper costs the reader a jump away and back. It has to pay for that.
 
 - **Used once:** write it inside the function that uses it.
 - **Used a few times and short:** usually inline too. Keep it separate when the logic must stay identical in every place.
-- **Used widely, or real logic with a meaning of its own:** a named function, or a method on the class that owns the data.
+- **Used widely, or real logic with a meaning of its own:** a named function, next to the data it works on.
 - **Don't create a file, class or module just to hold one or two small functions.**
 
 ```ts

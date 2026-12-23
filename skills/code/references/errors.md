@@ -36,6 +36,31 @@ try {
 
 Catch where the code can do something useful: recover, translate the error for its caller, or report it. That is usually a boundary such as a request handler, a job runner or a UI action, not every function in between. When you translate an error, keep the original as its `cause`.
 
+## Error classes
+
+Write a class when a caller handles that failure differently from others. If nobody tells it apart, a plain `Error` with a clear message is enough. Set `name`, keep the `cause`, and carry the values a handler needs. A caught value is `unknown`, so narrow it with `instanceof` before reading it.
+
+Keep related error classes together in one file, next to the code that throws them. They are short and read as a list of what can go wrong.
+
+```ts
+// ✓ orders/errors.ts holds everything that can go wrong with an order.
+export class OrderNotFoundError extends Error {
+  constructor(readonly id: string, options?: ErrorOptions) {
+    super(`Order ${id} does not exist`, options);
+    this.name = "OrderNotFoundError";
+  }
+}
+
+export class OrderClosedError extends Error {
+  constructor(readonly id: string, options?: ErrorOptions) {
+    super(`Order ${id} is already closed`, options);
+    this.name = "OrderClosedError";
+  }
+}
+```
+
+When failure is an ordinary outcome the caller must branch on, such as form validation, return a union instead of throwing.
+
 ## Don't fake missing data
 
 A required value that is missing is a bug somewhere upstream. Covering it with placeholder text or a made-up number hides the bug and shows the user something false.

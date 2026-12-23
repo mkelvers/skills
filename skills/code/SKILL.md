@@ -5,14 +5,52 @@ description: Use whenever writing, editing, reviewing, testing or structuring co
 
 # Code
 
-The next reader is new to this codebase and has the file open for one minute. Write for them, in the project's own style, and you MUST NOT change unrelated code.
+Write code that is safe first, then easy to read. The next reader is new to this codebase and has the file open for one minute.
 
-Start with the data, as Fred Brooks advised: show the tables and the flowcharts become obvious. Make illegal states unrepresentable. Parse, don't validate, once, where outside data enters. Let the compiler carry the proof. You MUST NOT silence it with `any`, `as`, `!` or a suppression unless you tell the user why.
+The project decides its architecture, style, libraries and lint rules. Follow them, even where you'd choose differently, and leave unrelated code alone. Don't carry one project's lint rules or habits into another. If a project's rule forces worse code, follow it and tell the user.
 
-Build Ousterhout's deep modules: a small interface that hides real work. Hold to YAGNI, inline what is used once, and wait for the Rule of Three before sharing code. At Chesterton's Fence, learn from `git blame` why code exists, then keep it or remove it completely.
+## Always
 
-Keep the main path at the left margin with guard clauses, and put one property on each line. Choose names that make sense where they are called. Comments say why. Comment only what the code can't show and the reader needs, in one short line. Don't introduce a file or restate a setting. History belongs in the commit message. Never put a comment on top of a file, function or class. Give it a clearer name, or put the reason beside the line it explains. Fail fast: you MUST handle an error or let it travel, and MUST NOT invent a value to cover a gap.
+These hold in every project, because breaking them causes bugs that nobody sees until later.
 
-Test as Popper would, by trying to prove the code wrong. Assert behaviour through the public interface and see each test go red before green. Tests SHOULD use the same runtime version as production. Before you call the work done, you MUST run the real thing and report what you ran and what you saw. If you can't, say so. Commit with Conventional Commits, one change each.
+- **Know every type.** Data from outside is unknown until it is checked: API responses, JSON, forms, environment variables, files, database rows. Parse it once, where it enters, with the project's schema library. After that, trust the type.
+- **Never silence the compiler.** `any`, `as`, `!` and suppression comments hide the bug instead of fixing it. Narrow, parse or change the type. If one is truly unavoidable, tell the user why. `as const` is fine.
+- **Make wrong states impossible to write.** Use a union with one shape per state, not one object full of optional fields.
+- **Handle every case.** End a switch over a union with a `never` check, so a new case fails the build.
+- **Handle every error or let it travel.** Catch only where you can recover, explain it better or report it. Keep the original as the `cause`. Never catch and carry on as if it worked.
+- **Never invent data.** A missing required value is a bug to report, not a gap to fill with `"Unknown"` or `0`.
+- **Await every promise**, or give background work its own error handling.
 
-Open a reference only when you need the detail: [formatting](references/formatting.md), [naming](references/naming.md), [helpers](references/helpers.md), [errors](references/errors.md), [markup](references/markup.md), [classes and state](references/classes-and-state.md), [TypeScript](references/typescript.md). The user's own projects use oxfmt, oxlint and the [code-style plugin](oxlint/code-style/README.md).
+Before you write or review TypeScript, read [typescript.md](references/typescript.md). For error classes and async failures, read [errors.md](references/errors.md).
+
+## Use judgement
+
+There are several good answers here. Pick the simplest one that fits this code, and don't ask the user.
+
+- **Class, function or plain data:** choose by what the code has to do, never by habit. [structure.md](references/structure.md) says when each one fits.
+- **Files:** keep things that change together in one file. Split when a part has its own reason to change, not to reach one item per file.
+- **Helpers:** extract when the name saves the reader work or the logic must stay the same in several places. Otherwise write it where it's used.
+- **Shared code:** wait for the third real use. Copying twice is cheaper to undo than the wrong abstraction.
+- **Flow:** handle the exceptional case first and return, so the main path stays unindented.
+- **Names:** clear where they're used, without repeating what the file or owner already says.
+
+More detail when you need it: [naming](references/naming.md), [helpers](references/helpers.md), [formatting](references/formatting.md), [markup](references/markup.md).
+
+## Comments
+
+Most code needs none. Write one when the next reader would otherwise have to dig through other files, history or outside docs to understand it:
+
+- why the code does something that looks wrong or odd
+- a limit from outside, such as an API quirk, a browser bug or a business rule
+- a unit, an order or a condition that the types can't show
+
+Put it beside the line it explains, as short as it can be. Leave out anything that repeats the code, describes your edit ("now uses X") or excuses a workaround you could fix. Nothing goes at the top of a file.
+
+Use a doc comment (`/** */`) only when callers need something the name and types can't tell them, such as when it throws. An export doesn't need one just for being exported.
+
+## Before you call it done
+
+- Test behaviour through the public interface. See each new test fail before it passes, so you know it can.
+- Run the project's own checks and the real thing. Report what you ran and what you saw, and say what you didn't check.
+- Read your own diff. Remove leftovers, unneeded comments and anything that wasn't asked for.
+- Commit in the project's format, one change each. If it has none, use Conventional Commits.

@@ -1,42 +1,6 @@
 # Formatting and control flow
 
-Run the project's formatter first. These rules cover what it leaves open, and they hold in every codebase unless the formatter or the project's written style says otherwise.
-
-## Objects: one property per line
-
-Give every property of an object literal, object type or interface its own line, with a trailing comma where the language allows one. Do the same for each variant of a union of object types, and for an options object passed beside other arguments, even when it has a single property.
-
-The reader finds a field by scanning one column. On a packed line they have to read across, and a one-field change rewrites the whole line in the diff.
-
-```ts
-// ✗ Three fields on one line; adding a fourth rewrites it.
-const options = { retries: 2, timeoutMs: 500, signal };
-
-// ✗ The variants run together, so their difference is hard to see.
-type Result = { ok: true; value: number } | { ok: false; error: Error };
-```
-
-```ts
-// ✓ One field per line.
-const options = {
-  retries: 2,
-  timeoutMs: 500,
-  signal,
-};
-
-// ✓ Each variant is a block; comparing them is comparing two short columns.
-type Result =
-  | {
-      ok: true;
-      value: number;
-    }
-  | {
-      ok: false;
-      error: Error;
-    };
-```
-
-Leave alone what the formatter owns and keeps collapsing, such as destructuring in a parameter list or `for (const { id } of rows)`. Fighting the formatter only produces churn. Some formatters keep an object expanded once you expand it but never expand one themselves (Prettier and oxfmt with `objectWrap: "preserve"`), so write it expanded the first time.
+The project's formatter and written style come first. This covers what they leave open.
 
 ## Blank lines between steps
 

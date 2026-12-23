@@ -1,6 +1,6 @@
 # TypeScript patterns
 
-Code examples for the types rule in `SKILL.md`.
+Examples for the type rules in `SKILL.md`. The project's own validator, schema library and conventions come first.
 
 ## Branded types
 
@@ -360,27 +360,6 @@ openFile({
 
 Skip this on hot paths: per-frame render, tokenizers, parsers, anything in a tight loop where the allocation matters.
 
-## Error classes
-
-Throw classes callers can catch by type. Set `name`. Keep the cause when translating a lower-level error. A caught value is `unknown`, so narrow it with `instanceof` before reading it.
-
-```ts
-// ✗ Callers parse the message to know what happened.
-throw new Error("NOT_FOUND");
-
-// ✓ A class callers can catch by type.
-export class OrderNotFoundError extends Error {
-  constructor(readonly id: string, options?: ErrorOptions) {
-    super(`Order ${id} does not exist`, options);
-    this.name = "OrderNotFoundError";
-  }
-}
-
-throw new OrderNotFoundError(order.id, { cause: error });
-```
-
-Return a discriminated union for expected outcomes the caller must branch on, such as validation results. Don't do it for failures the caller can't act on.
-
 ## Generics
 
 A type parameter carries a real relationship: what goes in decides what comes out.
@@ -404,24 +383,6 @@ Start concrete. Add a type parameter when a second real use needs it.
 ## Absence
 
 Use `null` or `undefined` only when absence is a real state, and model it explicitly. Don't make a field optional to avoid deciding when it exists. If a value must exist once an object is created, make the constructor or schema require it.
-
-## TSDoc
-
-Document exported functions, classes and types when they have requirements the types don't show: input assumptions, side effects, lifecycle, and failures callers handle differently. Describe behaviour, not the algorithm.
-
-```ts
-// ✗ Restates the name.
-/** Gets the order. */
-export async function order(id: string): Promise<Order> {}
-
-// ✓ Says which identifier, and what happens when it's missing.
-/**
- * Loads an order by its public order number.
- *
- * @throws {@link OrderNotFoundError} When no order has that number.
- */
-export async function order(number: string): Promise<Order> {}
-```
 
 ## Review checklist
 

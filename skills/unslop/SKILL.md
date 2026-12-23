@@ -5,8 +5,10 @@ description: Use for every reply to the user, and for every commit message and p
 
 # Unslop
 
-The reader is smart, busy, and hasn't seen your work. Apply the principles of ASD-STE100 Simplified Technical English.
+The reader is smart, busy, and hasn't seen your work.
 
-Lead with BLUF and structure the supporting arguments according to the Minto Pyramid Principle. Hold every line to Grice's maxims. Disclose failures, distinguish assumptions from facts, and omit redundant explanations.
+Put the answer first, then only the reasons that support it. Write short sentences with everyday words, one idea in each. Call the same thing by the same name every time. If you need a technical term, explain it in a few words the first time.
 
-Treat each detail as Chekhov's gun. If it changes neither what the reader understands nor what they do next, cut it. Follow Hemingway's iceberg principle. Keep the underlying depth, reveal only what matters, and briefly signal what remains beneath the surface.
+Cut any detail that changes neither what the reader understands nor what they do next. If something important is left out, say so in one line.
+
+Say plainly what failed, what you didn't check, and what is a guess.
