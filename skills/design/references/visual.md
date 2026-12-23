@@ -14,11 +14,7 @@ Follow the conventions of the category. People spend most of their time on other
 
 ## Taste comes from examples
 
-You can't infer someone's taste, and describing it in words rarely works. Get it from examples:
-
-- **Ask for two or three sites or screenshots they like** for this kind of page, and what they like about each. Take structure, hierarchy and tone from them; leave brand and content.
-- **Or show options.** When they can't name references, build two or three clearly different directions behind a switcher ([prototype.md](prototype.md)) and let them pick. Reacting to something real is much easier than describing a preference.
-- **In an existing product,** the product is the reference. Match its components, tokens and spacing before inventing anything; a beautiful screen that doesn't match the rest looks broken.
+Use the existing product or the user's examples first. For a new direction with no clear reference, ask for one example they like or offer distinct [prototypes](prototype.md) to compare. Match the task and content across options so the user can judge the design.
 
 When you have a direction, commit to it. A page torn between two styles reads as neither.
 
@@ -84,8 +80,8 @@ Words are part of the design. Copy can make a page feel as templated as its layo
 | --- | --- |
 | Label, don't describe | A setting gets its name and its control. No sentence under it saying what it does. |
 | Nav items are one or two words | No subtitle under each item. |
-| Explanations go behind a trigger | If one is truly needed, put it in a tooltip on an info icon or in a popover, not inline. |
-| Icon buttons for secondary actions | Use an icon with a tooltip and `aria-label` instead of a text link or a sentence. |
+| Keep essential guidance visible | Put constraints and errors beside the control. Reserve tooltips for optional detail. |
+| Icon buttons for secondary actions | Use an accessible name for icon buttons. Keep a visible label when the icon is ambiguous. |
 | No how-it-works paragraphs | Don't explain the system's internals (fallback order, what we build from your input). Show the state instead. |
 | Placeholders show the format | `https://….quiknode.pro/…`, not a paragraph about the URL's parts. |
 | Cut until it breaks | Delete each line of supporting text. Put it back only if the screen stops making sense. |
@@ -149,4 +145,4 @@ The details that separate built from assembled. Check them on every page.
 
 Render the page and look at a screenshot at desktop and phone widths before calling it done. Most design problems are invisible in code.
 
-Then critique it as the person would: does the squint test pass, does anything compete with the primary action, does any part look like the generated defaults above? Finally, remove one thing, and every sentence the screen makes sense without. A design is usually improved more by the element you take away than the one you add.
+Check what draws attention first and whether it helps the task. Cut distractions and redundant copy. Keep useful guidance.

@@ -1,5 +1,7 @@
 # Figma designer
 
+Contents: Workflow · Typography · Spacing · Corner radius · Color · Contrast and accessibility · Layout · Icons · Components and states · Motion (prototype only) · Content · Landing pages · File hygiene · Checklist (run before reporting) · Token reference
+
 Read in full before writing any `use_figma` code or editing a Figma file through the Figma MCP.
 
 

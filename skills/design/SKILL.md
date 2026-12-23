@@ -1,50 +1,29 @@
 ---
 name: design
-description: Use when building, restyling or reviewing a page, component, landing page, Figma file or animation, or for mobile-web and accessibility work.
+description: Design or review interfaces, pages, components, Figma files and motion. Use for small layout fixes, mobile behaviour and accessibility too.
 ---
 
 # Design
 
-The visitor gives this page five seconds and has seen a thousand generated templates. Design by Dieter Rams's rule: as little design as possible.
+Identify what someone needs to do and what gets in their way. Choose the smallest scope that meets the brief.
 
-Get hierarchy, spacing and colour from *Refactoring UI*. Group things by Gestalt proximity. It must pass the squint test: blur the page, and the main action still stands out.
+## Existing product
 
-Taste belongs to the user. Get it from examples they like, not by guessing. In an existing product, its components and tokens come first.
+Use the surrounding screens, components and tokens as references. Preserve working behaviour. For a local fix, inspect the affected states and skip unrelated style exploration. In a review, separate observed problems from suggestions.
 
-## How to work
+## New direction
 
-1. **Understand the intent.** What should a visitor understand and do? Ask only what changes the design, offer a suggestion with each question, and confirm your summary before building.
-2. **Get the taste from examples.** Ask for two or three sites or screenshots they like. If they have none, build two or three distinct directions behind a switcher ([prototype.md](references/prototype.md)) and let them pick.
-3. **Plan the system before code:** colours, type, spacing, radius and layout. Check the plan against the generated defaults in [visual.md](references/visual.md) and change anything that would fit any similar page.
-4. **Build section by section** on that system, with real content.
-5. **Look at it.** Render it, screenshot it at desktop and phone widths, critique it, and remove one thing. Most design problems are invisible in code.
+Use supplied examples and [visual guidance](references/visual.md) to plan hierarchy, type, spacing and colour. If taste is unresolved, ask what matters most. Show distinct [prototypes](references/prototype.md) with the same real content outside the project when seeing them would help. Use the [picker](references/prototype-picker.md) for interactive comparisons. Follow ask-first for approval.
 
-## References
+## Check the result
 
-[visual.md](references/visual.md) holds the core of this skill. Read it in full for any UI work; the others are for specific jobs.
+Render changes at desktop and phone widths. Inspect screenshots, try the main action with a keyboard and check relevant loading, empty, error and long-content states. Keep essential instructions and errors visible. Remove distractions only when doing so helps the task. State what you couldn't verify.
 
-| The task | Read |
-| --- | --- |
-| Any page, screen or component | [visual.md](references/visual.md) |
-| A landing page or marketing site | [landing-page.md](references/landing-page.md), after visual.md |
-| A component library or design system | [components.md](references/components.md) |
-| Accessibility, forms, focus, or a code review of UI | [web-interface-guidelines.md](references/web-interface-guidelines.md) |
-| Stress-testing UI with worst-case data | [break-ui.md](references/break-ui.md), with [break-ui-catalog.md](references/break-ui-catalog.md) |
-| Showing several versions to choose from | [prototype.md](references/prototype.md), with [prototype-picker.md](references/prototype-picker.md) |
-| A web app that should feel native on a phone | [mobile-native.md](references/mobile-native.md) |
-| Anything in Figma | [figma.md](references/figma.md) |
-| Any animation | [animation-rules.md](references/animation-rules.md), then [animate-recipes.md](references/animate-recipes.md) for code |
-| Animation reasoning, springs, interruptible motion | [emil-design-eng.md](references/emil-design-eng.md) |
-| Gestures, drag, sheets and physical motion | [apple-design.md](references/apple-design.md) |
+## Read only what applies
 
-## Before you finish
-
-- The intent is clear in five seconds, with one primary action per screen.
-- Every value comes from the planned system or the product's tokens.
-- Nothing on the page is one of the generated defaults unless the brief asked for it.
-- No explanatory text the context already makes clear. Any explanation left sits in a tooltip or popover ([visual.md → Copy](references/visual.md#copy)).
-- Hover, focus, loading, empty and error states exist.
-- You looked at it rendered, at desktop and phone widths.
+- [Forms, focus and accessibility](references/web-interface-guidelines.md), [components](references/components.md), [landing pages](references/landing-page.md) or [Figma](references/figma.md).
+- [Mobile](references/mobile-native.md), [gestures](references/apple-design.md), [stress tests](references/break-ui.md) and [test data](references/break-ui-catalog.md).
+- [Motion](references/animation-rules.md), [implementation examples](references/animate-recipes.md) and [springs and interruption](references/emil-design-eng.md).
 
 ## Sources
 

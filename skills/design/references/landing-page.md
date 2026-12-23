@@ -4,14 +4,14 @@ A landing page is not a homepage. A homepage serves several intents; a landing p
 
 ## Intake
 
-Gather these before designing or writing, asking only for what is missing and in one batch:
+Use the brief to check the following. Ask only the next question that changes the design.
 
 - **Purpose:** the one primary action (trial, demo, purchase, waitlist, download), the exact offer, and what counts as a conversion.
 - **Audience:** who it's for, the problem they're solving, their top objections, where the traffic comes from, and what they already know when they arrive.
 - **Proof:** logos, testimonials, numbers, case studies, screenshots, video, guarantees.
 - **Constraints:** brand voice, reference sites they like, mobile priority.
 
-If something can't be answered, assume sensibly, state the assumption in one line, and continue.
+Leave unverified claims out. Get approval for decisions that change the brief.
 
 ## Structure
 
