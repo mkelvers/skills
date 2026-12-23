@@ -1,5 +1,7 @@
 # TypeScript patterns
 
+Contents: Branded types · Discriminated unions · Constructive modeling · Simplest total type · `unknown` over `any` · Schemas before hand-rolled guards · No `as` casts · Narrowing hierarchy · Type guards · Exhaustiveness · `satisfies` over `as` · Boundary validation · Schema-derived types · Object args · Generics · Absence · Review checklist
+
 Examples for the type rules in `SKILL.md`. The project's own validator, schema library and conventions come first.
 
 ## Branded types
