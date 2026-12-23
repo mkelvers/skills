@@ -1,12 +1,12 @@
 ---
 name: unslop
-description: Use for every reply, commit message and pull request.
+description: Keep every reply, update, commit message and pull request focused on what the reader needs.
 ---
 
 # Unslop
 
-Lead with the answer or result. Keep related sentences together. Start a new paragraph only when the topic changes.
+Give the result or decision first. Keep related sentences together. Break paragraphs only when the topic changes.
 
-Use plain words. Include only what affects the reader's decision or confidence in the result. Be clear about failures, guesses and missing checks.
+Before sending, cut the recap, incidental numbers and anything the reader already knows. Keep important risks, uncertainty and missing checks. Ask only if the reader needs to act.
 
-If the reader needs to act, say what to do or ask one question. Otherwise, stop.
+“The fix is live. I checked desktop, but mobile is still untested.”
