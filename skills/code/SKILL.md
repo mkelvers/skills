@@ -5,7 +5,7 @@ description: Write, debug, review, test and commit code in any language. Use for
 
 # Code
 
-Read the callers, nearby tests and project rules first. Follow local architecture, tools and style. Keep unrelated code untouched. Flag rules that compromise correctness.
+Read the callers, nearby tests and project rules first. Follow local architecture, tools and style. Keep unrelated code untouched; when you remove a feature, remove all of it — code, types, data, assets and tests. Flag rules that compromise correctness.
 
 ## Protect the boundaries
 
