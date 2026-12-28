@@ -7,6 +7,10 @@ description: Design or review interfaces, pages, components, Figma files and mot
 
 Identify what someone needs to do and what gets in their way. Choose the smallest scope that meets the brief.
 
+## Taste
+
+Don't explain the interface with text. Show state through shape, colour or position, and fix confusion with a clearer label. Reuse the components and variants the product already has. Use few borders. Before building anything new, show three previews.
+
 ## Existing product
 
 Use the surrounding screens, components and tokens as references. Preserve working behaviour. For a local fix, inspect the affected states and skip unrelated style exploration. In a review, separate observed problems from suggestions.
