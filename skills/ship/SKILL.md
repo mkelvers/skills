@@ -1,12 +1,12 @@
 ---
 name: ship
-description: Take finished work all the way to merged. Use only when the user says ship, or asks to commit and merge.
+description: Take finished work to a ready-to-merge pull request, then merge on the user's word. Use only when the user says ship, or asks to commit and merge.
 ---
 
 # Ship
 
-This request approves the commits, push, pull request and merge. Don't ask again between them.
+This request approves the commits, push, pull request and checks in one run — don't ask between them. The merge itself stays the user's.
 
-Commit in small steps, update from the default branch, run the checks, open the pull request and merge once checks pass. Stop only for a failing check, a conflict that changes behaviour, or a data change the user hasn't approved.
+Commit in small steps, update from the default branch, run the checks and open the pull request. Stop for a failing check, a conflict that changes behaviour, or a data change the user hasn't approved. Then hand back the pull request link and the check status, and wait for the go-ahead.
 
-If merging deploys, check that it's live. Then delete the merged branch and stop everything you started.
+On that go-ahead, merge. If merging deploys, check that it's live. Then delete the merged branch and stop everything you started.
