@@ -8,8 +8,6 @@ Use `unslop` for everything you write to me. Conclusion first, then stop.
 - `code` for any code.
 - `design` for anything visual.
 
-MUST, MUST NOT, SHOULD and MAY follow RFC 2119. Treat every methodology a skill names as a requirement, and let the skill's own words override your reading of it. Show evidence that you met it. If you can't meet it, tell me and stop. Knowing a method is not proof that you followed it.
-
 When I ask how or why something works, read the real code and its git history, then explain it simply. Don't change anything.
 
 Keep skills few and short: one idea, a few plain sentences. Edit an existing one before adding another, and show me the change first.
