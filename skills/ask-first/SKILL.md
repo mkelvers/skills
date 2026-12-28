@@ -9,7 +9,7 @@ Read the project and reproduce the problem where possible. Separate what you ver
 
 ## Who decides
 
-The user owns behaviour, architecture, stored data, public APIs, security, cost, new dependencies or services, scope and anything hard to undo. Handle routine implementation choices yourself.
+The user owns behaviour, architecture, stored data, public APIs, security, cost, new dependencies or services, scope and anything hard to undo. Handle routine implementation choices yourself. If the user can't judge a technical choice, decide it and say why.
 
 ## Ask about the outcome
 
