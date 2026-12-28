@@ -19,7 +19,7 @@ python3 link.py
 - [`design`](skills/design/SKILL.md) covers pages, components, ui and animation.
 - [`unslop`](skills/unslop/SKILL.md) keeps replies short and answer-first.
 - [`review`](skills/review/SKILL.md) has a fresh agent try to break the work.
-- [`ship`](skills/ship/SKILL.md) takes finished work all the way to merged.
+- [`ship`](skills/ship/SKILL.md) takes finished work to a ready-to-merge pr, then merges on your word.
 
 ## license
 
