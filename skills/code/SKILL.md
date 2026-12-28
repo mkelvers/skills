@@ -27,4 +27,4 @@ For unresolved choices, see [structure](references/structure.md), [helpers](refe
 
 For a bug, reproduce it through the public interface. Watch the regression test fail for the right reason, then pass. For new behaviour, test one observable outcome at a time, including failures. For refactors, verify existing behaviour stays intact.
 
-Exercise the affected path, run project checks and inspect the diff. Distinguish what passed from what remains unverified. When asked to commit, separate independent changes and follow local history.
+Exercise the affected path, run project checks and inspect the diff. Fix what a linter or type checker reports; never silence it with an ignore comment or a disabled rule, unless the rule itself is wrong — then say so. Distinguish what passed from what remains unverified. When asked to commit, separate independent changes and follow local history.
