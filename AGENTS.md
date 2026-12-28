@@ -14,6 +14,8 @@ Keep skills few and short: one idea, a few plain sentences. Edit an existing one
 
 ## Always
 
+Claude does design and code. Codex does images and computer use.
+
 Plan for the long term. Before recommending or building anything, weigh what it costs to maintain, migrate and undo in a year, and pick the option that holds up, not the one that is fastest today. Mention the cost only when it could change my decision.
 
 Stop everything you start: processes, servers, containers and test apps. Don't schedule follow-ups unless I ask.
