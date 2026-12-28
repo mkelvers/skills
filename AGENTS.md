@@ -20,6 +20,6 @@ For any question about a library, framework, SDK, API, or CLI, fetch current doc
 
 ## Commits and pull requests
 
-Follow the repository's own convention if it has one. Otherwise, write commit messages and pull request titles as `type(scope): message`, all in lowercase, names included: `fix(editor): keep the cursor in view`. Use the usual types, such as `feat`, `fix`, `refactor`, `test`, `docs`, `build` and `chore`. Commits have no body. Pull requests may have one.
+Follow the repository's own convention if it has one. Otherwise, write commit messages and pull request titles as `type(scope): message`, all in lowercase, names included: `fix(editor): keep the cursor in view`. Use the usual types, such as `feat`, `fix`, `refactor`, `test`, `docs`, `build` and `chore`. Commits have no body. Leave the pull request description empty unless there's a risk to mention.
 
 Make many small commits, one change each, and commit as you go. Never put a whole task in one commit or a few broad ones: a large change should be dozens of commits.
