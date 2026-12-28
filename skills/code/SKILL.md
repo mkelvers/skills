@@ -9,7 +9,7 @@ Read the callers, nearby tests and project rules first. Follow local architectur
 
 ## Protect the boundaries
 
-- Validate unfamiliar input where it enters. Reuse an existing parser or verified contract. Don't invent missing required data.
+- Validate unfamiliar input where it enters. Reuse an existing parser or verified contract, or the project's schema validator — not hand-written `typeof` or regex checks. Don't invent missing required data.
 - Model valid states explicitly. Make new cases fail a check until handled. Narrow unknown values instead of overriding the type checker. Explain unavoidable exceptions.
 - Recover from errors you understand. Otherwise propagate them, preserving the original cause when adding context. A failed operation must never look successful. Await async work or give it an explicit failure path.
 
