@@ -1,9 +1,9 @@
 ---
-name: validate
-description: Have a fresh agent try to break finished work, then fix what it finds. Use when the user says validate, wants a second opinion, or asks if something is ready to merge.
+name: review
+description: Have a fresh agent try to break finished work, then fix what it finds. Use when the user says review, wants a second opinion, or asks if something is ready to merge.
 ---
 
-# Validate
+# Review
 
 Commit first, so the reviewer can see the work. In T3 Code, call `delegate_task` with role `review`, isolation `worktree`, model `claude-opus-5-6` and effort `medium`. Elsewhere, use a native subagent. If neither is available, say so.
 
