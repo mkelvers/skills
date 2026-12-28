@@ -8,7 +8,7 @@ Use `unslop` for everything you write to me. Conclusion first, then stop.
 - `code` for any code.
 - `design` for anything visual.
 - `ship` when I ask you to commit and merge.
-- `validate` when I want finished work checked by a fresh agent.
+- `review` when I want finished work checked by a fresh agent.
 
 When I ask how or why something works, read the real code and its git history, then explain it simply. Don't change anything.
 
