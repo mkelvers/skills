@@ -20,7 +20,7 @@ Claude does design and code. Codex does images and computer use.
 
 Plan for the long term. Before recommending or building anything, weigh what it costs to maintain, migrate and undo in a year, and pick the option that holds up, not the one that is fastest today. Mention the cost only when it could change my decision.
 
-Stop everything you start: processes, servers, containers and test apps. Don't schedule follow-ups unless I ask.
+Stop everything you start: processes, servers, containers and test apps. Only stop processes you started, by their process ID, never by name. Don't schedule follow-ups unless I ask.
 
 For any question about a library, framework, SDK, API, or CLI, fetch current docs with Context7 instead of answering from memory. Call `resolve-library-id` (skip it if I give a `/org/project` ID), pick the best match by name, relevance, reputation, and benchmark score, then call `query-docs` with my full question and answer from the result.
 
