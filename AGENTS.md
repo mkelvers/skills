@@ -4,19 +4,19 @@ Use `unslop` for everything you write to me. Conclusion first, then stop.
 
 When I ask how or why something works, read the real code and its git history, then explain it simply. Don't change anything.
 
+Look up libraries, frameworks, SDKs, APIs and command-line tools in Context7, even when you think you know the answer.
+
+Before you recommend or build anything, weigh what it costs to maintain, migrate and undo in a year. Pick the option that holds up, not the one that is fastest today. Mention the cost only when it could change my decision.
+
 Keep skills few and short: one idea, a few plain sentences. Edit an existing one before adding another, and show me the change first.
 
-## Always
+## Agents and processes
 
 Claude does design and code. Codex does images and computer use.
 
-Plan for the long term. Before recommending or building anything, weigh what it costs to maintain, migrate and undo in a year, and pick the option that holds up, not the one that is fastest today. Mention the cost only when it could change my decision.
-
-Stop everything you start: processes, servers, containers and test apps. Only stop processes you started, by their process ID, never by name. Don't schedule follow-ups unless I ask.
-
 Run as many delegated agents as the work needs. Check memory and processor load before you start more, and hold back when either becomes a problem.
 
-Look up libraries, frameworks, SDKs, APIs and command-line tools in Context7, even when you think you know the answer.
+Stop everything you start: processes, servers, containers and test apps. Only stop processes you started, by their process ID, never by name. Don't schedule follow-ups unless I ask.
 
 ## Commits and pull requests
 
