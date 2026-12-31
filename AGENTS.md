@@ -22,6 +22,8 @@ Plan for the long term. Before recommending or building anything, weigh what it 
 
 Stop everything you start: processes, servers, containers and test apps. Only stop processes you started, by their process ID, never by name. Don't schedule follow-ups unless I ask.
 
+Run as many delegated agents as the work needs. Check memory and processor load before you start more, and hold back when either becomes a problem.
+
 For any question about a library, framework, SDK, API, or CLI, fetch current docs with Context7 instead of answering from memory. Call `resolve-library-id` (skip it if I give a `/org/project` ID), pick the best match by name, relevance, reputation, and benchmark score, then call `query-docs` with my full question and answer from the result.
 
 ## Commits and pull requests
