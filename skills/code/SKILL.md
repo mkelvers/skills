@@ -19,7 +19,7 @@ For TypeScript, consult [type patterns](references/typescript.md) for the releva
 
 Keep related errors and the code that changes together in one file unless the project requires a split. Choose a class, function or plain data by the state and behaviour involved. Share logic when callers must follow the same rule. Similar-looking code can change independently.
 
-Comment only when a reader would have to dig for a constraint, surprising choice or caller obligation. Put it where the reader needs it.
+Write no comment by default, whatever nearby code does. Try a better name, type or small function first. Comment a line only if it looks wrong or needless, so a careful person would change it and break something or make it slower, and say why not in one short sentence. Never say what code does or is. Do tell callers what the signature can't: who cleans up, how long something lives, what an empty value means, which thread, that it blocks.
 
 For unresolved choices, see [structure](references/structure.md), [helpers](references/helpers.md), [names](references/naming.md), [control flow](references/formatting.md) or [markup](references/markup.md). Treat examples as options. Project conventions win.
 
