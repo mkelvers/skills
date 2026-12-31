@@ -2,14 +2,6 @@
 
 Use `unslop` for everything you write to me. Conclusion first, then stop.
 
-## Skills
-
-- `ask-first` before anything bigger than a tiny obvious change. I make the decisions.
-- `code` for any code.
-- `design` for anything visual.
-- `ship` when I ask you to commit and merge.
-- `review` when I want finished work checked by a fresh agent.
-
 When I ask how or why something works, read the real code and its git history, then explain it simply. Don't change anything.
 
 Keep skills few and short: one idea, a few plain sentences. Edit an existing one before adding another, and show me the change first.
